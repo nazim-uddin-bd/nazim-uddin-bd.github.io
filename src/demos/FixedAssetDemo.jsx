@@ -1,4 +1,7 @@
 import { useRef, useState } from 'react';
+import Field from './Field.jsx';
+import { money } from './number.js';
+import { showResult } from './showResult.js';
 import { readAsset, schedule } from './depreciation.js';
 
 const samples = [
@@ -8,20 +11,7 @@ const samples = [
 ];
 const example = { name: 'Meeting room furniture', cost: '240,000', residual: '24,000', life: '6', method: 'straight', rate: '20' };
 const LIMIT = 8;
-const money = (n) => n.toLocaleString('en-US');
 const methodName = (a) => (a.method === 'reducing' ? `Reducing balance, ${a.rate}% a year` : 'Straight line');
-
-function Field({ name, label, hint, form, errors, change, ...rest }) {
-  const error = errors[name];
-  return (
-    <div className="field">
-      <label htmlFor={`asset-${name}`}>{label}</label>
-      <input id={`asset-${name}`} value={form[name]} onChange={(e) => change(name, e.target.value)} autoComplete="off"
-        aria-invalid={Boolean(error)} aria-describedby={error || hint ? `asset-${name}-note` : undefined} {...rest} />
-      {(error || hint) && <p id={`asset-${name}-note`} className={error ? 'error' : 'hint'}>{error || hint}</p>}
-    </div>
-  );
-}
 
 function Schedule({ asset, heading }) {
   const rows = schedule(asset);
@@ -100,14 +90,7 @@ export default function FixedAssetDemo() {
     setAssets([...assets, { ...result.asset, id }]);
     setChosen(id);
     setForm({ ...form, name: '' });
-    // Wait for the new schedule, then bring it into view (on a phone it is above the form).
-    requestAnimationFrame(() => {
-      const title = heading.current;
-      if (!title) return;
-      title.focus({ preventScroll: true });
-      const { top } = title.getBoundingClientRect();
-      if (top < 80 || top > window.innerHeight / 2) title.scrollIntoView();
-    });
+    showResult(heading);
   };
   const reset = () => {
     setAssets(samples);
@@ -115,12 +98,12 @@ export default function FixedAssetDemo() {
     setForm(example);
     setErrors({});
   };
-  const field = { form, errors, change };
+  const field = { id: 'asset', form, errors, change };
 
   return (
-    <div className="asset-demo">
+    <>
       <p className="demo-note"><strong>Demo only, not accounting or tax advice.</strong> All assets are invented. What you type stays in this browser tab and is not saved.</p>
-
+      <div className="demo">
       <section className="register" aria-label="Asset register">
         <h3>Asset register</h3>
         <ul>
@@ -136,11 +119,11 @@ export default function FixedAssetDemo() {
         {assets.length > samples.length && <button type="button" className="reset" onClick={reset}>Start again</button>}
       </section>
 
-      <section className="schedule" aria-label="Yearly depreciation">
+      <section className="demo-result" aria-label="Yearly depreciation">
         <Schedule key={asset.id} asset={asset} heading={heading} />
       </section>
 
-      <form className="asset-form" onSubmit={add} noValidate>
+      <form className="demo-form" onSubmit={add} noValidate>
         <h3>Add an invented asset</h3>
         <Field {...field} name="name" label="Asset name" maxLength={40} />
         <div className="pair">
@@ -164,6 +147,7 @@ export default function FixedAssetDemo() {
         <button className="button" disabled={full}>Add asset</button>
         {full && <p className="hint" role="status">The demo register is full. Choose “Start again” to clear it.</p>}
       </form>
-    </div>
+      </div>
+    </>
   );
 }

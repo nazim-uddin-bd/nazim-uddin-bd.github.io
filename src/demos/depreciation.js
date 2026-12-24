@@ -1,3 +1,5 @@
+import { number } from './number.js';
+
 // Yearly depreciation in whole currency units. No tax rules are used here.
 export function schedule({ cost, residual, life, method, rate }) {
   const rows = [];
@@ -12,11 +14,6 @@ export function schedule({ cost, residual, life, method, rate }) {
   }
   return rows;
 }
-
-const number = (v) => {
-  const s = String(v).replace(/[,\s]/g, '');
-  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
-};
 
 // Turns what the visitor typed into an asset, or says what to correct.
 export function readAsset(form) {

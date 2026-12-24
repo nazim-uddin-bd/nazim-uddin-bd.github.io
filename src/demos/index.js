@@ -1,6 +1,8 @@
+import LoanDemo from './LoanDemo.jsx';
 import FixedAssetDemo from './FixedAssetDemo.jsx';
 
 // Project file name (without .json) and the demo shown on its page.
 export const demos = {
   'fixed-asset-management-system': FixedAssetDemo,
+  'loan-management-system': LoanDemo,
 };
