@@ -1,16 +1,20 @@
 {
-  "name": "Nazim Uddin",
-  "positioning": ["Finance Expert", "AI Developer", "AI Agent Builder"],
-  "tagline": "Finance expertise, built into software.",
   "siteUrl": "https://nazim-uddin-bd.github.io",
+  "name": "Nazim Uddin",
+  "positioning": [
+    "Finance Expert",
+    "AI Developer",
+    "AI Agent Builder"
+  ],
+  "tagline": "Finance expertise, built into software.",
   "yearsOfExperience": 9,
   "experienceAreas": "",
-  "photo": "",
+  "photo": "/images/picture-reg-23981.jpg",
+  "cvFile": "/files/cv-of-nazim-uddin.pdf",
+  "whatsapp": "+8801713052921",
+  "phone": "01914880406",
+  "email": "dipnazim@gmail.com",
   "linkedin": "",
   "github": "",
-  "whatsapp": "",
-  "email": "",
-  "phone": "",
-  "bookingUrl": "",
-  "cvFile": ""
+  "bookingUrl": ""
 }
