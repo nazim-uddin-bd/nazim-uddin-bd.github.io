@@ -14,7 +14,7 @@
   "order": 3,
   "art": "statements",
   "problem": "Collecting statements means signing in to each bank's website, choosing dates and saving files one by one. It is slow, repetitive work, and the logins need careful handling.",
-  "solution": "The agent opens each bank's website, chooses the dates and downloads the statements. The logins are stored encrypted.",
+  "solution": "The agent opens each bank's website, chooses the dates and downloads the statements. The logins are stored encrypted. If a bank asks for a one-time code, the agent waits while you sign in.",
   "result": "Statements from several banks are collected by one agent instead of by hand.",
   "tools": [
     "Python",

@@ -1,42 +1,27 @@
 import { useRef, useState } from 'react';
+import Choice from './Choice.jsx';
 import Field from './Field.jsx';
 import { money } from './number.js';
 import { showResult } from './showResult.js';
-import { act, currencies, dashboard, inBdt, loanNumber, readLoan } from './loans.js';
+import { DAYS, MONTH, act, currencies, dashboard, inBdt, interest, loanNumber, readLoan } from './loans.js';
 
 const people = ['Person A', 'Person B'];
 const samples = [
-  { id: 1, name: 'Machinery loan', currency: 'BDT', amount: 12000000, rate: 1, preparedBy: 'Person A', status: 'approved', checkedBy: 'Person B' },
-  { id: 2, name: 'Import loan', currency: 'USD', amount: 80000, rate: 120, preparedBy: 'Person B', status: 'approved', checkedBy: 'Person A' },
-  { id: 3, name: 'Working capital loan', currency: 'EUR', amount: 45000, rate: 130, preparedBy: 'Person B', status: 'waiting', checkedBy: null },
+  { id: 1, name: 'Machinery loan', currency: 'BDT', amount: 12000000, rate: 1, percent: 12, preparedBy: 'Person A', status: 'approved', checkedBy: 'Person B' },
+  { id: 2, name: 'Import loan', currency: 'USD', amount: 80000, rate: 120, percent: 7, preparedBy: 'Person B', status: 'approved', checkedBy: 'Person A' },
+  { id: 3, name: 'Working capital loan', currency: 'EUR', amount: 45000, rate: 130, percent: 6, preparedBy: 'Person B', status: 'waiting', checkedBy: null },
 ];
-const example = { name: 'Warehouse loan', currency: 'USD', amount: '50,000', rate: '120' };
+const example = { name: 'Warehouse loan', currency: 'USD', amount: '50,000', rate: '120', percent: '7' };
 const LIMIT = 8;
 const states = { waiting: ['Waiting for approval', 'in-progress'], approved: ['Approved', 'completed'], returned: ['Sent back', 'returned'] };
 const other = (person) => people.find((p) => p !== person);
 
-function Choice({ legend, name, options, value, onChange }) {
-  return (
-    <fieldset className="filter">
-      <legend>{legend}</legend>
-      <div>
-        {options.map((option) => (
-          <label key={option}>
-            <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
 function Dashboard({ loans }) {
-  const { rows, total, waiting } = dashboard(loans);
+  const { rows, total, interest: approved, waiting } = dashboard(loans);
   const longest = Math.max(1, ...rows.map((r) => r.bdt));
   return (
     <section className="dashboard" aria-label="Loan dashboard">
-      <div className="dash-head"><h3>Approved loans</h3><p>Waiting for approval: <strong>{waiting}</strong></p></div>
+      <div className="dash-head"><h3>Outstanding loans</h3><p>Journals waiting for approval: <strong>{waiting}</strong></p></div>
       {rows.map((r) => (
         <div className="dash-row" key={r.currency}>
           <span>{r.currency} {money(r.amount)}</span>
@@ -45,30 +30,32 @@ function Dashboard({ loans }) {
         </div>
       ))}
       <p className="dash-total"><span>Total in BDT</span><strong>{money(total)}</strong></p>
+      <p className="dash-total"><span>Approved interest</span><strong>{money(approved)}</strong></p>
     </section>
   );
 }
 
 function Journal({ loan, person, heading, message, total, decide, switchPerson }) {
-  const value = money(inBdt(loan));
+  const value = money(interest(loan));
   const own = loan.preparedBy === person;
   let note;
-  if (loan.status === 'approved') note = `This loan now counts in the dashboard. Approved loans total ${money(total)} BDT.`;
+  if (loan.status === 'approved') note = `This interest now counts in the dashboard. Approved interest for ${MONTH} is ${money(total)} BDT.`;
   else if (loan.status === 'returned') note = own ? `${loan.checkedBy} sent this journal back to you.` : `This journal is back with ${loan.preparedBy}.`;
   else note = own ? `You prepared this journal, so ${other(person)} must check it.` : `${loan.preparedBy} prepared this journal. Check it, then decide.`;
 
   return (
     <>
-      <h3 ref={heading} tabIndex={-1}>Journal for {loanNumber(loan.id)}</h3>
+      <h3 ref={heading} tabIndex={-1}>Interest journal, {MONTH}</h3>
       <p className="journal-meta">
-        {loan.name}, {loan.currency} {money(loan.amount)}{loan.currency !== 'BDT' && ` at ${loan.rate} BDT`}
+        {loan.name}, {loanNumber(loan.id)}<br />
+        {money(inBdt(loan))} BDT × {loan.percent}% × {DAYS} of 365 days
       </p>
       <div className="table-scroll"><table>
         <caption>Amounts in BDT</caption>
         <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Bank</th><td>{value}</td><td /></tr>
-          <tr><th scope="row">Loan payable</th><td /><td>{value}</td></tr>
+          <tr><th scope="row">Interest cost</th><td>{value}</td><td /></tr>
+          <tr><th scope="row">Interest payable</th><td /><td>{value}</td></tr>
         </tbody>
         <tfoot><tr><th scope="row">Total</th><td>{value}</td><td>{value}</td></tr></tfoot>
       </table></div>
@@ -143,7 +130,7 @@ export default function LoanDemo() {
 
   return (
     <>
-      <p className="demo-note"><strong>Demo only.</strong> All loans, people and exchange rates are invented. What you type stays in this browser tab and is not saved.</p>
+      <p className="demo-note"><strong>Demo only.</strong> All loans, people and rates are invented. What you type stays in this browser tab and is not saved.</p>
       <div className="people">
         <Choice legend="You are working as" name="loan-person" options={people} value={person} onChange={setPerson} />
         <p>Nobody can approve their own journal.</p>
@@ -157,7 +144,7 @@ export default function LoanDemo() {
               <li key={l.id}>
                 <button type="button" aria-pressed={l.id === chosen} onClick={() => setChosen(l.id)}>
                   <span>{l.name}</span><span>{l.currency} {money(l.amount)}</span>
-                  <small>{loanNumber(l.id)}</small><span className={`status status-${states[l.status][1]}`}>{states[l.status][0]}</span>
+                  <small>{loanNumber(l.id)}</small><span className={`status status-${states[l.status][1]}`}>{states[l.status][0].replace(' for approval', '')}</span>
                 </button>
               </li>
             ))}
@@ -167,7 +154,7 @@ export default function LoanDemo() {
 
         <section className="demo-result" aria-label="Journal approval">
           <Journal key={loan.id} loan={loan} person={person} heading={heading} message={message}
-            total={dashboard(loans).total} decide={decide} switchPerson={switchPerson} />
+            total={dashboard(loans).interest} decide={decide} switchPerson={switchPerson} />
         </section>
 
         <form className="demo-form" onSubmit={add} noValidate>
@@ -178,6 +165,7 @@ export default function LoanDemo() {
             <Field {...field} name="amount" label={`Amount (${form.currency})`} inputMode="numeric" maxLength={13} />
             {form.currency !== 'BDT' && <Field {...field} name="rate" label={`BDT for 1 ${form.currency}`} inputMode="decimal" maxLength={8} />}
           </div>
+          <Field {...field} name="percent" label="Interest (% a year)" inputMode="decimal" maxLength={5} />
           <button className="button" disabled={full}>Add loan as {person}</button>
           {full && <p className="hint" role="status">The demo register is full. Choose “Start again” to clear it.</p>}
         </form>

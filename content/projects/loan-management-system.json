@@ -8,7 +8,7 @@
     "Software"
   ],
   "problem": "Loans come in different currencies, with their own dates and terms. When each one sits in a separate spreadsheet, numbering is manual and journals can be posted without a second check.",
-  "solution": "Each loan gets its number automatically and is kept in its own currency. One person prepares the journal and another approves it. A dashboard shows the loans together.",
+  "solution": "Each loan gets its number automatically and is kept in its own currency. The system works out the monthly interest. One person prepares the journal and another approves it. A dashboard shows the loans together.",
   "points": [
     "Automatic loan numbers",
     "Multi-currency",

@@ -1,3 +1,4 @@
+import BankDemo from './BankDemo.jsx';
 import LoanDemo from './LoanDemo.jsx';
 import FixedAssetDemo from './FixedAssetDemo.jsx';
 
@@ -5,4 +6,5 @@ import FixedAssetDemo from './FixedAssetDemo.jsx';
 export const demos = {
   'fixed-asset-management-system': FixedAssetDemo,
   'loan-management-system': LoanDemo,
+  'bank-statement-download-agent': BankDemo,
 };
