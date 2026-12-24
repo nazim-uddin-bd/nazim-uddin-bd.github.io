@@ -1,0 +1,28 @@
+{
+  "title": "Bank Statement Download Agent",
+  "summary": "Downloads statements from several banks automatically and stores the logins encrypted.",
+  "points": [
+    "Several banks",
+    "Automatic downloads",
+    "Encrypted storage of logins"
+  ],
+  "categories": [
+    "AI Agents"
+  ],
+  "status": "",
+  "featured": true,
+  "order": 3,
+  "art": "statements",
+  "problem": "Collecting statements means signing in to each bank's website, choosing dates and saving files one by one. It is slow, repetitive work, and the logins need careful handling.",
+  "solution": "The agent opens each bank's website, chooses the dates and downloads the statements. The logins are stored encrypted.",
+  "result": "Statements from several banks are collected by one agent instead of by hand.",
+  "tools": [
+    "Python",
+    "FastAPI",
+    "Playwright"
+  ],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}

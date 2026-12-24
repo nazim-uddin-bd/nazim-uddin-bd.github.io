@@ -1,0 +1,32 @@
+{
+  "title": "Fixed Asset Management System",
+  "summary": "Keeps the asset register and works out book and tax depreciation, with approval before anything is posted.",
+  "points": [
+    "Book and tax depreciation",
+    "Maker-checker approval",
+    "Multi-company",
+    "Capital work in progress",
+    "Disposal and revaluation"
+  ],
+  "categories": [
+    "Finance",
+    "Software"
+  ],
+  "status": "Completed",
+  "featured": true,
+  "order": 1,
+  "art": "assets",
+  "problem": "A company has to depreciate the same asset twice: once for its books and once for tax, under different rules. In spreadsheets the two versions drift apart, and it is hard to see who changed what.",
+  "solution": "One register holds every asset for every company. The system works out book and tax depreciation from the same record, and a second person approves each entry before it counts.",
+  "result": "Additions, capital work in progress, revaluation and disposal are all handled in one place, with approval at each step.",
+  "tools": [
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "React"
+  ],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}

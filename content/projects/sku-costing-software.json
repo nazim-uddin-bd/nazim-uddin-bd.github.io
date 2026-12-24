@@ -1,0 +1,30 @@
+{
+  "title": "SKU Costing Software",
+  "summary": "Works out the manufacturing cost of many products using the weighted average method.",
+  "points": [
+    "Manufacturing cost by product",
+    "Weighted average method",
+    "Excel import"
+  ],
+  "categories": [
+    "Finance",
+    "Software"
+  ],
+  "status": "In progress",
+  "featured": true,
+  "order": 4,
+  "art": "costing",
+  "problem": "A manufacturer needs the cost of every product, but material prices change with each purchase. Doing this in linked spreadsheets for many products is slow and easy to break.",
+  "solution": "Purchases and production data are imported from Excel. The software applies the weighted average method and works out the manufacturing cost of each product.",
+  "result": "The software is still being built. Excel import and weighted average costing are its main parts.",
+  "tools": [
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "React"
+  ],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}

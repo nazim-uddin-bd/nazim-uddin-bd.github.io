@@ -1,0 +1,29 @@
+{
+  "title": "Tax, VAT and Customs Advisory Agent",
+  "summary": "Answers tax, VAT and customs questions, with TDS/VDS and landed cost calculators.",
+  "points": [
+    "TDS/VDS calculator",
+    "Landed cost calculator"
+  ],
+  "categories": [
+    "Finance",
+    "AI Agents"
+  ],
+  "status": "",
+  "featured": false,
+  "order": 6,
+  "art": "tax",
+  "problem": "Tax, VAT and customs rules are spread over many documents and change often. Finding the right rule and working out the deduction takes time.",
+  "solution": "The agent answers questions from tax, VAT and customs material. Separate calculators work out TDS and VDS, and the landed cost of an import.",
+  "result": "Questions and calculations are handled in one place. The answers support a professional's judgement and do not replace it.",
+  "tools": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "AI language models"
+  ],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}

@@ -1,0 +1,19 @@
+import { site, projects } from './content.js';
+
+const pages = {
+  '/': {
+    title: `${site.name} | ${site.positioning.join(', ')}`,
+    description: `${site.name} builds finance automation, business software and AI agents in Bangladesh. ${site.tagline}`,
+  },
+  '/projects/': { title: `Projects | ${site.name}`, description: `Finance software, dashboards and AI agents by ${site.name}. Search by name or filter by category and status.` },
+  '/about/': { title: `About and CV | ${site.name}`, description: `Experience and qualifications of ${site.name}.` },
+  '/blog/': { title: `Blog | ${site.name}`, description: 'Articles on finance, automation and AI agents.' },
+  '/contact/': { title: `Contact | ${site.name}`, description: `Contact ${site.name}.` },
+};
+for (const p of projects) {
+  pages[`/projects/${p.slug}/`] = { title: `${p.title} | ${site.name}`, description: p.summary };
+}
+
+export const routePaths = Object.keys(pages);
+export const headFor = (path) =>
+  pages[path.endsWith('/') ? path : `${path}/`] ?? { title: `Page not found | ${site.name}`, description: '' };

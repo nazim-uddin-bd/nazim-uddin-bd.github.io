@@ -1,0 +1,303 @@
+# Admin panel settings for Pages CMS (https://app.pagescms.org).
+# This describes the forms. The text itself is stored in /content.
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: documents
+    label: Documents
+    input: public/files
+    output: /files
+    extensions: [pdf]
+    rename: safe
+    maxsize: 10MB
+
+settings:
+  content:
+    merge: true # keep values that have no box in the form, such as demo links
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: '{primary}.json'
+    subfolders: false
+    create: { label: Add a project }
+    view:
+      fields: [title, status, featured, order]
+      primary: title
+      sort: [order, title, status]
+      search: [title, summary]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+        description: Do not use a company, brand or product name.
+      - name: summary
+        label: Short description
+        type: text
+        required: true
+        description: One sentence, shown in the project lists.
+      - name: status
+        label: Status
+        type: select
+        options: { values: [Completed, In progress, Coming soon] }
+      - name: categories
+        label: Categories
+        type: select
+        required: true
+        options: { multiple: true, values: [Finance, Software, AI Agents] }
+      - name: problem
+        label: The problem
+        type: text
+      - name: solution
+        label: The solution
+        type: text
+      - name: points
+        label: Main features
+        type: string
+        list: true
+      - name: result
+        label: The result
+        type: text
+        description: Describe what the system does. Use numbers only if you have measured them.
+      - name: tools
+        label: Tools used
+        type: string
+        list: true
+      - name: role
+        label: My role
+        type: string
+      - name: screenshots
+        label: Screenshots
+        type: object
+        list:
+          collapsible: { summary: '{index}. {caption}' }
+        description: Sample data only. Check every image for company names, logos, people, bank details and real figures.
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+            options: { media: images }
+          - name: caption
+            label: What the image shows
+            type: string
+            required: true
+      - name: video
+        label: YouTube link
+        type: string
+        description: Upload the video to YouTube, then paste its link here. Sample data only.
+        pattern:
+          regex: '^https://.+$'
+          message: The link must start with https://
+      - name: art
+        label: Drawing
+        type: select
+        description: Used when there is no cover image.
+        options:
+          values:
+            - { value: assets, label: Falling bars (assets) }
+            - { value: loans, label: Instalments (loans) }
+            - { value: statements, label: Banks to documents }
+            - { value: costing, label: Cost batches }
+            - { value: dashboards, label: Actual and budget bars }
+            - { value: tax, label: Stacked costs (tax) }
+            - { value: reply, label: Chat messages }
+            - { value: window, label: Simple app window }
+      - name: cover
+        label: Cover image
+        type: image
+        description: Optional. Replaces the drawing. A wide image works best.
+        options: { media: images }
+      - name: featured
+        label: Show as a large project on the Home page
+        type: boolean
+        default: false
+      - name: order
+        label: Position in the list
+        type: number
+        description: 1 comes first. Leave empty to put it last.
+      - name: hidden
+        label: Hide from the website
+        type: boolean
+        default: false
+        description: The file can still be seen in the public GitHub repository, so never keep private notes here.
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    filename: '{primary}.json'
+    subfolders: false
+    create: { label: Write an article }
+    view:
+      fields: [title, date, hidden]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: summary
+        label: Short description
+        type: text
+        required: true
+        description: One or two sentences, also shown on Google and when the article is shared.
+      - name: image
+        label: Image
+        type: image
+        options: { media: images }
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+        options: { media: images }
+      - name: hidden
+        label: Hide from the website
+        type: boolean
+        default: false
+        description: The file can still be seen in the public GitHub repository, so never keep private notes here.
+
+  - name: certificates
+    label: Qualifications and certificates
+    type: collection
+    path: content/certificates
+    filename: '{primary}.json'
+    subfolders: false
+    create: { label: Add a certificate }
+    view:
+      fields: [title, kind, year]
+      primary: title
+      sort: [year, title]
+      search: [title, organisation]
+      default: { sort: year, order: desc }
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: kind
+        label: Type
+        type: select
+        required: true
+        options: { values: [Qualification, Certification, Training] }
+      - name: organisation
+        label: Given by
+        type: string
+        description: The university, institute or training provider. Do not enter your employer.
+      - name: year
+        label: Year
+        type: number
+      - name: link
+        label: Link to check it online
+        type: string
+        pattern:
+          regex: '^https://.+$'
+          message: The link must start with https://
+      - name: image
+        label: Certificate image
+        type: image
+        description: Hide any ID number, date of birth or employer name first.
+        options: { media: images }
+      - name: hidden
+        label: Hide from the website
+        type: boolean
+        default: false
+
+  - name: skills
+    label: Skills
+    type: file
+    path: content/skills.json
+    operations: { delete: false }
+    fields:
+      - name: finance
+        label: Finance skills
+        type: string
+        list: true
+      - name: technology
+        label: Technology skills
+        type: string
+        list: true
+
+  - name: site
+    label: My details, photo and CV
+    type: file
+    path: content/site.json
+    operations: { delete: false }
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: positioning
+        label: Titles
+        type: string
+        list: true
+      - name: tagline
+        label: Tagline
+        type: string
+        required: true
+      - name: yearsOfExperience
+        label: Years of experience
+        type: number
+      - name: experienceAreas
+        label: Areas of experience
+        type: string
+        description: 'Completes the sentence "I have 9 years of experience in ...". Do not enter your employer.'
+      - name: photo
+        label: My photo
+        type: image
+        options: { media: images }
+      - name: cvFile
+        label: My CV (PDF)
+        type: file
+        description: Remove your employer's name, home address and ID numbers first.
+        options: { media: documents, extensions: [pdf] }
+      - name: whatsapp
+        label: WhatsApp number
+        type: string
+        description: With country code, for example +880 1XXX XXXXXX. Everyone can see this.
+        pattern:
+          regex: '^\+[0-9 ()-]{8,20}$'
+          message: Start with + and the country code, for example +880
+      - name: phone
+        label: Phone number
+        type: string
+        description: Everyone can see this.
+        pattern:
+          regex: '^\+?[0-9 ()-]{8,20}$'
+          message: Use numbers only, with the country code
+      - name: email
+        label: Email address
+        type: string
+        description: Everyone can see this.
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Check the email address
+      - name: linkedin
+        label: LinkedIn link
+        type: string
+        pattern: { regex: '^https://.+$', message: The link must start with https:// }
+      - name: github
+        label: GitHub link
+        type: string
+        pattern: { regex: '^https://.+$', message: The link must start with https:// }
+      - name: bookingUrl
+        label: Meeting booking link
+        type: string
+        pattern: { regex: '^https://.+$', message: The link must start with https:// }

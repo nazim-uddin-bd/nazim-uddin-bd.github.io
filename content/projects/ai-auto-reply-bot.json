@@ -1,0 +1,20 @@
+{
+  "title": "AI Auto-Reply Bot",
+  "summary": "Will reply to business messages automatically.",
+  "points": [],
+  "categories": [
+    "AI Agents"
+  ],
+  "status": "Coming soon",
+  "featured": false,
+  "order": 7,
+  "art": "reply",
+  "problem": "Businesses receive the same questions again and again, often outside working hours.",
+  "solution": "The planned bot will reply to business messages automatically.",
+  "result": "This project is planned and has no result yet.",
+  "tools": [],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}
