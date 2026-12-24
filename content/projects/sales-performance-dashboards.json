@@ -17,7 +17,10 @@
   "problem": "Sales figures only mean something next to a comparison. Managers need to see actual results against budget and last year, for their own region.",
   "solution": "The dashboards put KPIs and gross profit beside budget and last year, and let the reader filter by region.",
   "result": "Sales, gross profit, budget and last year can be read together on one screen.",
-  "tools": [],
+  "tools": [
+    "Power BI",
+    "Excel"
+  ],
   "role": "",
   "screenshots": [],
   "video": "",

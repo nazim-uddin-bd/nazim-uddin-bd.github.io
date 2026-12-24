@@ -1,9 +1,10 @@
 {
   "title": "Tax, VAT and Customs Advisory Agent",
-  "summary": "Answers questions about Bangladesh tax, VAT and customs, and works out TDS and VDS.",
+  "summary": "Answers questions about Bangladesh tax, VAT and customs, with TDS/VDS and landed cost calculators.",
   "points": [
     "Answers from uploaded laws and circulars",
     "TDS/VDS calculator",
+    "Landed cost calculator",
     "Reads invoice photos and PDFs",
     "Voice questions in Bangla and English",
     "WhatsApp replies"
@@ -12,12 +13,12 @@
     "Finance",
     "AI Agents"
   ],
-  "status": "",
+  "status": "Completed",
   "featured": false,
   "order": 6,
   "art": "tax",
   "problem": "Tax, VAT and customs rules are spread over many documents and change often. Finding the right rule and working out the deduction takes time.",
-  "solution": "The agent answers from tax, VAT and customs documents that are uploaded to it. If it cannot confirm a detail, it is told to say so instead of guessing. A calculator works out TDS and VDS, including from a photo or PDF of an invoice.",
+  "solution": "The agent answers from tax, VAT and customs documents that are uploaded to it. If it cannot confirm a detail, it is told to say so instead of guessing. One calculator works out TDS and VDS, including from a photo or PDF of an invoice. Another works out the landed cost of an import.",
   "result": "Questions and calculations are handled in one place. The answers support a professional's judgement and do not replace it.",
   "tools": [
     "Python",

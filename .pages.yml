@@ -255,10 +255,11 @@ content:
       - name: yearsOfExperience
         label: Years of experience
         type: number
+        description: Enter only the number. The website adds the plus sign, for example 13+.
       - name: experienceAreas
         label: Areas of experience
         type: string
-        description: 'Completes the sentence "I have 9 years of experience in ...". Do not enter your employer.'
+        description: 'Completes the sentence "I have 13+ years of experience in ...". Do not enter your employer.'
       - name: photo
         label: My photo
         type: image

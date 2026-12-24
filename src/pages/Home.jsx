@@ -89,9 +89,9 @@ function About() {
           {site.photo ? <img src={site.photo} alt={site.name} width="420" height="480" loading="lazy" /> : <Logo size={150} />}
         </div>
         <div data-reveal>
-          <h2>{site.yearsOfExperience || <Missing>number of</Missing>} years of experience, now building the tools too</h2>
+          <h2>{site.yearsOfExperience ? `${site.yearsOfExperience}+` : <Missing>number of</Missing>} years of experience, now building the tools too</h2>
           <p>
-            I am {site.name}. I have {site.yearsOfExperience || <Missing>number of</Missing>} years of experience in{' '}
+            I am {site.name}. I have {site.yearsOfExperience ? `${site.yearsOfExperience}+` : <Missing>number of</Missing>} years of experience in{' '}
             {site.experienceAreas || <Missing>areas of experience</Missing>}. I also build software and AI agents for finance work.
           </p>
           <Link className="text-link" to="/about/" viewTransition>Read about my experience</Link>
