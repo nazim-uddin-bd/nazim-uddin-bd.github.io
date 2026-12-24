@@ -6,7 +6,8 @@
     "Maker-checker approval",
     "Multi-company",
     "Capital work in progress",
-    "Disposal and revaluation"
+    "Disposal and revaluation",
+    "Phone version"
   ],
   "categories": [
     "Finance",
@@ -18,7 +19,7 @@
   "art": "assets",
   "problem": "A company has to depreciate the same asset twice: once for its books and once for tax, under different rules. In spreadsheets the two versions drift apart, and it is hard to see who changed what.",
   "solution": "One register holds every asset for every company. The system works out book and tax depreciation from the same record, and a second person approves each monthly depreciation run.",
-  "result": "Additions, capital work in progress, revaluation and disposal are all handled in one place.",
+  "result": "Additions, capital work in progress, revaluation and disposal are all handled in one place. A phone version lets staff look up assets, add photos and approve depreciation runs.",
   "tools": [
     "Python",
     "Django",

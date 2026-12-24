@@ -1,0 +1,29 @@
+{
+  "title": "Report Download Agent",
+  "summary": "Runs the same report for several businesses in older Windows software and saves each one as an Excel file.",
+  "points": [
+    "Several businesses in one run",
+    "Excel files saved to your folder",
+    "Voucher printing from a list",
+    "Progress for each step"
+  ],
+  "categories": [
+    "Software",
+    "AI Agents"
+  ],
+  "status": "",
+  "featured": false,
+  "order": 7,
+  "art": "window",
+  "problem": "Some older accounting and sales software has no easy way to export many reports. Someone has to open each report, choose the business and dates, export it and save it, again and again.",
+  "solution": "You choose a report, the businesses, the dates and a folder. The agent then works through the software's own screens, exports each report to Excel and saves it. It can also print a list of vouchers from an Excel file.",
+  "result": "Repeated downloads run one after another. If a business is not available in a report, the agent records it and continues with the next one.",
+  "tools": [
+    "Python",
+    "pywinauto"
+  ],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}

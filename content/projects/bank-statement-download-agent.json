@@ -3,7 +3,8 @@
   "summary": "Downloads statements from several banks automatically and stores the logins encrypted.",
   "points": [
     "Several banks",
-    "Automatic downloads",
+    "Several accounts in one sign-in",
+    "Scheduled downloads",
     "Encrypted storage of logins"
   ],
   "categories": [
@@ -14,7 +15,7 @@
   "order": 3,
   "art": "statements",
   "problem": "Collecting statements means signing in to each bank's website, choosing dates and saving files one by one. It is slow, repetitive work, and the logins need careful handling.",
-  "solution": "The agent opens each bank's website, chooses the dates and downloads the statements. The logins are stored encrypted. If a bank asks for a one-time code, the agent waits while you sign in.",
+  "solution": "The agent opens each bank's website, chooses the dates and downloads the statements. Downloads can also run on a schedule. The logins are stored encrypted. If a bank asks for a one-time code, the agent waits while you sign in.",
   "result": "Statements from several banks are collected by one agent instead of by hand.",
   "tools": [
     "Python",

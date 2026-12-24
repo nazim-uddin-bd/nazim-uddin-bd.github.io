@@ -1,0 +1,29 @@
+{
+  "title": "Software Login Hub",
+  "summary": "One screen that opens and signs in to many work applications, with each password stored securely on the computer.",
+  "points": [
+    "Websites and Windows programs",
+    "A separate login for each application",
+    "Passwords stored in Windows Credential Manager"
+  ],
+  "categories": [
+    "Software"
+  ],
+  "status": "",
+  "featured": false,
+  "order": 8,
+  "art": "window",
+  "problem": "People who use many work applications sign in again and again during the day, each time with a different user ID and password.",
+  "solution": "Every application has a card on one screen. Press a card and the hub opens that application and signs in. It works with websites and Windows programs. Passwords are kept in Windows Credential Manager.",
+  "result": "Work applications can be opened from one place, without typing each password.",
+  "tools": [
+    "Python",
+    "pywebview",
+    "pywinauto",
+    "Playwright"
+  ],
+  "role": "",
+  "screenshots": [],
+  "video": "",
+  "demo": ""
+}

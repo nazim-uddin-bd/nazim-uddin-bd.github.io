@@ -7,7 +7,7 @@
   ],
   "status": "Coming soon",
   "featured": false,
-  "order": 7,
+  "order": 9,
   "art": "reply",
   "problem": "Businesses receive the same questions again and again, often outside working hours.",
   "solution": "The planned bot will reply to business messages automatically.",

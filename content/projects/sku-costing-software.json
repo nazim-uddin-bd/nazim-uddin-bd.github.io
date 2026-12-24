@@ -4,7 +4,9 @@
   "points": [
     "Manufacturing cost by product",
     "Weighted average method",
-    "Excel import"
+    "Excel import",
+    "Factory overhead by man-hour",
+    "Locked periods"
   ],
   "categories": [
     "Finance",
@@ -15,7 +17,7 @@
   "order": 4,
   "art": "costing",
   "problem": "A manufacturer needs the cost of every product, but material prices change with each purchase. Doing this in linked spreadsheets for many products is slow and easy to break.",
-  "solution": "Purchases and production data are imported from Excel. The software applies the weighted average method and works out the manufacturing cost of each product.",
+  "solution": "Purchases and production data are imported from Excel. The software applies the weighted average method, shares factory overhead by man-hours and works out the manufacturing cost of each product.",
   "result": "The software is still being built. Excel import and weighted average costing are its main parts.",
   "tools": [
     "Python",
