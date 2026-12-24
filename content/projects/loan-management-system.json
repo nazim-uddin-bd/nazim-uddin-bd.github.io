@@ -1,22 +1,20 @@
 {
+  "demo": "",
   "title": "Loan Management System",
   "summary": "Tracks loans in several currencies and sends each journal to a second person for approval.",
+  "status": "In progress",
+  "categories": [
+    "Finance",
+    "Software"
+  ],
+  "problem": "Loans come in different currencies, with their own dates and terms. When each one sits in a separate spreadsheet, numbering is manual and journals can be posted without a second check.",
+  "solution": "Each loan gets its number automatically and is kept in its own currency. One person prepares the journal and another approves it. A dashboard shows the loans together.",
   "points": [
     "Automatic loan numbers",
     "Multi-currency",
     "Maker-checker journal approval",
     "Dashboard"
   ],
-  "categories": [
-    "Finance",
-    "Software"
-  ],
-  "status": "In progress",
-  "featured": true,
-  "order": 2,
-  "art": "loans",
-  "problem": "Loans come in different currencies, with their own dates and terms. When each one sits in a separate spreadsheet, numbering is manual and journals can be posted without a second check.",
-  "solution": "Each loan gets its number automatically and is kept in its own currency. One person prepares the journal and another approves it. A dashboard shows the loans together.",
   "result": "The system is still being built. Loan records, journal approval and the dashboard are its main parts.",
   "tools": [
     "Python",
@@ -26,5 +24,8 @@
   "role": "",
   "screenshots": [],
   "video": "",
-  "demo": ""
+  "art": "loans",
+  "featured": true,
+  "order": 8,
+  "hidden": false
 }
