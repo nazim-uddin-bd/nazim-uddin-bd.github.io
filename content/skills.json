@@ -1,4 +1,34 @@
 {
-  "finance": ["Financial analysis", "Financial statement preparation", "Tax advisory"],
-  "technology": ["Data analysis", "AI agent building", "AI software development"]
+  "finance": [
+    "Financial analysis",
+    "Financial statement preparation",
+    "Tax advisory"
+  ],
+  "technology": [
+    "Data analysis",
+    "AI agent building",
+    "AI software development"
+  ],
+  "groups": [
+    {
+      "name": "Finance",
+      "skills": "Management accounts, FP&A, budgeting and variance analysis, costing, treasury, fixed assets, audit, internal control"
+    },
+    {
+      "name": "Tax and compliance",
+      "skills": "Corporate and individual income tax, TDS and VDS, VAT, customs duty, company law, labour law"
+    },
+    {
+      "name": "Technology",
+      "skills": "Finance automation, AI agents, AI-assisted development with Claude Code, Python, Django, FastAPI, React, PostgreSQL, Playwright"
+    },
+    {
+      "name": "Business software",
+      "skills": "Advanced Excel, Power BI, PowerPoint, Visio, Microsoft Dynamics NAV, Tally ERP 9, SAP FICO (basic)"
+    },
+    {
+      "name": "Languages",
+      "skills": "Bangla (native), English (fluent), Hindi (conversational)"
+    }
+  ]
 }

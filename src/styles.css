@@ -141,6 +141,30 @@ img.project-art { object-fit: cover; }
 .soon h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
 .soon p { margin: 1.2rem 0 2rem; font-size: 1.2rem; }
 
+/* About page */
+.about-hero { background: var(--soft); }
+.about-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2.5rem 4.5rem; align-items: center; padding-block: 3.5rem; }
+.about-hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
+.about-hero p { max-width: 38rem; margin-top: 1.3rem; font-size: 1.2rem; color: var(--ink); }
+.about-hero .portrait { background: #fff; }
+.jobs, .records { margin-top: 2.4rem; }
+.job { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 3.5rem; padding: 2.2rem 0; border-top: 4px solid var(--ink); }
+.job > p { font-weight: 600; color: var(--deep); }
+.job h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.job h3 + p { margin-top: .3rem; }
+.job .points li { max-width: 42rem; font-weight: 450; color: var(--body); }
+.skill-groups { margin: 2.4rem 0 0; }
+.skill-groups > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .3rem 3.5rem; padding: 1.3rem 0; border-top: 1px solid var(--soft); }
+.skill-groups dt { font-size: 1.2rem; font-weight: 650; color: var(--ink); }
+.skill-groups dd { margin: 0; max-width: 42rem; font-size: 1.1rem; }
+.records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; align-items: start; }
+.records li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 1rem; padding: 1rem 0; border-top: 1px solid var(--soft); }
+.records h3 { padding-bottom: .9rem; }
+.records li > span { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--deep); }
+.records strong { display: block; line-height: 1.35; font-weight: 650; color: var(--ink); }
+.records img { display: block; width: 100%; margin-top: .7rem; border-radius: 8px; }
+.records p a { display: inline-block; padding: .5rem 0; font-weight: 600; color: var(--deep); text-underline-offset: 4px; }
+
 /* Projects page */
 .projects-page { padding-block: 3.5rem clamp(4rem, 8vw, 6.5rem); }
 .projects-page h1, .project-hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
@@ -423,6 +447,8 @@ img.project-art { object-fit: cover; }
   .about, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .portrait { max-width: 260px; }
   .filters { grid-template-columns: minmax(0, 1fr); }
+  .about-hero .portrait { width: 220px; }
+  .about-hero .wrap, .job, .skill-groups > div, .records { grid-template-columns: minmax(0, 1fr); }
   .project-hero .wrap, .project-body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .project-hero .project-art { max-width: 520px; }
   .facts { position: static; }
@@ -462,4 +488,8 @@ img.project-art { object-fit: cover; }
   .js [data-reveal], .js .t-account li { opacity: 1; transform: none; }
   .js .t-account:not(.in)::before, .js .t-account:not(.in)::after { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media print {
+  .site-header, .site-footer, .contact, .button { display: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
 }

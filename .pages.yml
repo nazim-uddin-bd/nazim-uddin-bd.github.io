@@ -173,8 +173,49 @@ content:
         default: false
         description: The file can still be seen in the public GitHub repository, so never keep private notes here.
 
+  - name: experience
+    label: Work experience
+    type: collection
+    path: content/experience
+    filename: '{primary}.json'
+    subfolders: false
+    create: { label: Add a job }
+    view:
+      fields: [title, period, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Job title
+        type: string
+        required: true
+      - name: period
+        label: Dates
+        type: string
+        required: true
+        description: For example, July 2018 to present
+      - name: place
+        label: Type of company
+        type: string
+        description: Do not enter the company name. For example, Chartered accountancy firm
+      - name: duties
+        label: What you do or did
+        type: string
+        list: true
+        description: Do not use company figures, brand names or customer names.
+      - name: order
+        label: Position in the list
+        type: number
+        description: 1 comes first.
+      - name: hidden
+        label: Hide from the website
+        type: boolean
+        default: false
+        description: The file can still be seen in the public GitHub repository, so never keep private notes here.
+
   - name: certificates
-    label: Qualifications and certificates
+    label: Education and certificates
     type: collection
     path: content/certificates
     filename: '{primary}.json'
@@ -195,7 +236,7 @@ content:
         label: Type
         type: select
         required: true
-        options: { values: [Qualification, Certification, Training] }
+        options: { values: [Education, Qualification, Certification, Training] }
       - name: organisation
         label: Given by
         type: string
@@ -203,6 +244,10 @@ content:
       - name: year
         label: Year
         type: number
+      - name: details
+        label: Details
+        type: text
+        description: Optional. For example, how long the course was.
       - name: link
         label: Link to check it online
         type: string
@@ -226,13 +271,27 @@ content:
     operations: { delete: false }
     fields:
       - name: finance
-        label: Finance skills
+        label: Finance skills on the Home page
         type: string
         list: true
       - name: technology
-        label: Technology skills
+        label: Technology skills on the Home page
         type: string
         list: true
+      - name: groups
+        label: Skills on the About page
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Group name
+            type: string
+            required: true
+          - name: skills
+            label: Skills
+            type: text
+            required: true
+            description: Put a comma between skills.
 
   - name: site
     label: My details, photo and CV
@@ -260,6 +319,10 @@ content:
         label: Areas of experience
         type: string
         description: 'Completes the sentence "I have 13+ years of experience in ...". Do not enter your employer.'
+      - name: profile
+        label: Short profile
+        type: text
+        description: Shown at the top of the About page. Do not enter your employer.
       - name: photo
         label: My photo
         type: image

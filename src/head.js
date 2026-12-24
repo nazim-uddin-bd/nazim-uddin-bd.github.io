@@ -6,7 +6,7 @@ const pages = {
     description: `${site.name} builds finance automation, business software and AI agents in Bangladesh. ${site.tagline}`,
   },
   '/projects/': { title: `Projects | ${site.name}`, description: `Finance software, dashboards and AI agents by ${site.name}. Search by name or filter by category and status.` },
-  '/about/': { title: `About and CV | ${site.name}`, description: `Experience and qualifications of ${site.name}.` },
+  '/about/': { title: `About and CV | ${site.name}`, description: `Experience, skills and qualifications of ${site.name}, a finance and tax professional in Bangladesh who builds finance systems and AI agents. Download the CV.` },
   '/blog/': { title: `Blog | ${site.name}`, description: 'Articles on finance, automation and AI agents.' },
   '/contact/': { title: `Contact | ${site.name}`, description: `Contact ${site.name}.` },
 };

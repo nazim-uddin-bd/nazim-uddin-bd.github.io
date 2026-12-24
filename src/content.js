@@ -11,14 +11,28 @@ const entries = (files) =>
     .map(([path, data]) => ({ ...data, slug: path.split('/').pop().replace('.json', '') }))
     .filter((x) => text(x.title) && !x.hidden);
 
-const siteFields = ['name', 'tagline', 'siteUrl', 'yearsOfExperience', 'experienceAreas', 'photo', 'linkedin',
+const siteFields = ['name', 'tagline', 'siteUrl', 'yearsOfExperience', 'experienceAreas', 'profile', 'photo', 'linkedin',
   'github', 'whatsapp', 'email', 'phone', 'bookingUrl', 'cvFile'];
 export const site = {
   ...Object.fromEntries(siteFields.map((k) => [k, text(siteData[k])])),
   positioning: list(siteData.positioning),
 };
 
-export const skills = { finance: list(skillsData.finance), technology: list(skillsData.technology) };
+export const skills = {
+  finance: list(skillsData.finance),
+  technology: list(skillsData.technology),
+  groups: (Array.isArray(skillsData.groups) ? skillsData.groups : [])
+    .map((g) => ({ name: text(g?.name), skills: text(g?.skills) })).filter((g) => g.name && g.skills),
+};
+
+const position = (x) => (Number.isFinite(x.order) ? x.order : Infinity);
+export const experience = entries(import.meta.glob('../content/experience/*.json', { eager: true, import: 'default' }))
+  .map((x) => ({ slug: x.slug, title: text(x.title), place: text(x.place), period: text(x.period), duties: list(x.duties), order: position(x) }))
+  .sort((a, b) => (a.order === b.order ? a.title.localeCompare(b.title) : a.order - b.order));
+
+export const certificates = entries(import.meta.glob('../content/certificates/*.json', { eager: true, import: 'default' }))
+  .map((c) => Object.fromEntries(['slug', 'title', 'kind', 'organisation', 'year', 'details', 'link', 'image'].map((k) => [k, text(c[k])])))
+  .sort((a, b) => b.year.localeCompare(a.year) || a.title.localeCompare(b.title));
 
 export const projects = entries(import.meta.glob('../content/projects/*.json', { eager: true, import: 'default' }))
   .map((p) => ({
@@ -30,7 +44,7 @@ export const projects = entries(import.meta.glob('../content/projects/*.json', {
     screenshots: (Array.isArray(p.screenshots) ? p.screenshots : [])
       .filter((s) => s?.image).map((s) => ({ image: s.image, caption: text(s.caption) })),
     featured: Boolean(p.featured),
-    order: Number.isFinite(p.order) ? p.order : Infinity,
+    order: position(p),
   }))
   .sort((a, b) => (a.order === b.order ? a.title.localeCompare(b.title) : a.order - b.order));
 
