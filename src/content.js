@@ -12,7 +12,7 @@ const entries = (files) =>
     .filter((x) => text(x.title) && !x.hidden);
 
 const siteFields = ['name', 'tagline', 'siteUrl', 'yearsOfExperience', 'experienceAreas', 'profile', 'photo', 'linkedin',
-  'github', 'whatsapp', 'email', 'phone', 'bookingUrl', 'cvFile'];
+  'github', 'whatsapp', 'email', 'phone', 'bookingUrl', 'formUrl', 'cvFile'];
 export const site = {
   ...Object.fromEntries(siteFields.map((k) => [k, text(siteData[k])])),
   positioning: list(siteData.positioning),

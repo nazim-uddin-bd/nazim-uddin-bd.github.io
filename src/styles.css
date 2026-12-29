@@ -165,6 +165,24 @@ img.project-art { object-fit: cover; }
 .records img { display: block; width: 100%; margin-top: .7rem; border-radius: 8px; }
 .records p a { display: inline-block; padding: .5rem 0; font-weight: 600; color: var(--deep); text-underline-offset: 4px; }
 
+/* Contact page */
+.contact-page { background: var(--soft); padding-block: 3.5rem clamp(4rem, 8vw, 6.5rem); }
+.contact-page .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; gap: 2rem 4.5rem; align-items: start; }
+.contact-page h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
+.contact-page .hero-text p { max-width: 26rem; margin-top: 1.2rem; font-size: 1.2rem; color: var(--ink); }
+.contact-page .demo-form { grid-column: 2; grid-row: 1 / span 2; padding: 2rem; background: #fff; }
+.contact-page h2 { font-size: 1.8rem; }
+.contact-page h2:focus, .contact-page .error:focus { outline: none; }
+.contact-page .demo-form .button { justify-self: start; }
+.contact-page .button.quiet { box-shadow: inset 0 0 0 2px var(--deep); }
+.trap { position: absolute; left: -9999px; }
+.ways { border-top: 2px solid var(--ink); }
+.ways li { border-bottom: 1px solid var(--deep); }
+.ways li > * { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; min-height: 62px; padding: .5rem 0; text-decoration: none; color: var(--ink); transition: padding .3s var(--ease); }
+.ways a:hover { padding-left: .8rem; }
+.ways strong { font-size: 1.2rem; }
+.ways span { overflow-wrap: anywhere; }
+
 /* Projects page */
 .projects-page { padding-block: 3.5rem clamp(4rem, 8vw, 6.5rem); }
 .projects-page h1, .project-hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
@@ -273,8 +291,9 @@ img.project-art { object-fit: cover; }
 .demo-form .pair { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: start; }
 .field { min-width: 0; }
 .field label { display: block; margin-bottom: .3rem; font-weight: 600; color: var(--ink); }
-.field input { width: 100%; min-height: 48px; padding: 0 .8rem; border: 2px solid var(--deep); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; }
-.field input[aria-invalid=true] { border-color: var(--rust); }
+.field textarea { min-height: 9rem; padding-block: .6rem; resize: vertical; }
+.field :is(input, textarea) { width: 100%; min-height: 48px; padding-inline: .8rem; border: 2px solid var(--deep); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; }
+.field :is(input, textarea)[aria-invalid=true] { border-color: var(--rust); }
 .hint, .error { margin-top: .35rem; line-height: 1.35; }
 .error { font-weight: 600; color: var(--rust-dark); }
 .demo-form .button { justify-content: center; }
@@ -447,6 +466,8 @@ img.project-art { object-fit: cover; }
   .about, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .portrait { max-width: 260px; }
   .filters { grid-template-columns: minmax(0, 1fr); }
+  .contact-page .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .contact-page .demo-form { grid-column: auto; grid-row: auto; padding: 1.4rem; }
   .about-hero .portrait { width: 220px; }
   .about-hero .wrap, .job, .skill-groups > div, .records { grid-template-columns: minmax(0, 1fr); }
   .project-hero .wrap, .project-body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }

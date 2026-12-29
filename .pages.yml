@@ -365,3 +365,8 @@ content:
         label: Meeting booking link
         type: string
         pattern: { regex: '^https://.+$', message: The link must start with https:// }
+      - name: formUrl
+        label: Message form link
+        type: string
+        description: From Formspree. It looks like https://formspree.io/f/abcdwxyz
+        pattern: { regex: '^https://formspree\.io/f/[A-Za-z0-9]+$', message: The link must look like https://formspree.io/f/abcdwxyz }
