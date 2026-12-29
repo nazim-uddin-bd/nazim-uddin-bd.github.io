@@ -127,12 +127,6 @@ function Window() {
 
 const art = { window: [Window, M], dashboards: [Dashboards, S], tax: [Tax, D], reply: [Reply, M], assets: [Assets, D], loans: [Loans, S], statements: [Statements, M], costing: [Costing, R] };
 
-// Background and whether text on it should be light, for the project page header.
-export const artTheme = (kind) => {
-  const background = (art[kind] ?? art.window)[1];
-  return { background, dark: background !== S };
-};
-
 // `name` lets the drawing glide from a list to the project page.
 export default function ProjectArt({ kind, name, image }) {
   const viewTransitionName = name && `art-${name}`;

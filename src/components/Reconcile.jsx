@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Hero scene: an agent matches a bank statement to a ledger, finds one missing
 // entry and drafts it for approval. All figures are invented.
@@ -15,16 +15,23 @@ const fmt = (n) => (n < 0 ? `(${Math.abs(n).toLocaleString('en-US')})` : n.toLoc
 
 export default function Reconcile() {
   const [step, setStep] = useState(0);
+  const [seen, setSeen] = useState(false);
+  const figure = useRef(null);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.5 });
+    watch.observe(figure.current);
+    return () => watch.disconnect();
+  }, []);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStep(DONE);
       return;
     }
-    if (step >= DONE) return;
+    if (!seen || step >= DONE) return;
     const wait = step === 0 ? 1100 : step === GAP_ROW + 1 ? 1700 : 750;
     const id = setTimeout(() => setStep(step + 1), wait);
     return () => clearTimeout(id);
-  }, [step]);
+  }, [step, seen]);
 
   const current = step - 1;
   const done = step === DONE;
@@ -35,7 +42,7 @@ export default function Reconcile() {
     : `Matching: ${rows[current][0]}`;
 
   return (
-    <figure className="reconcile">
+    <figure className="reconcile" ref={figure}>
       <figcaption>
         <strong>Bank reconciliation</strong>
         <span>Sample data</span>

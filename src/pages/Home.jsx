@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import LedgerField from '../components/LedgerField.jsx';
+import { useRef } from 'react';
+import Monolith from '../components/Monolith.jsx';
 import Reconcile from '../components/Reconcile.jsx';
 import ProjectArt from '../components/ProjectArt.jsx';
 import Logo from '../components/Logo.jsx';
@@ -11,17 +12,27 @@ import { site, skills, projects, articles, formatDate } from '../content.js';
 function Hero() {
   return (
     <section className="hero">
-      <LedgerField />
+      <Monolith />
       <div className="wrap hero-grid">
         <div className="hero-text">
           <h1>{site.name}</h1>
           <p className="positioning">{site.positioning.join(', ')}</p>
-          <p className="tagline">{site.tagline}</p>
           <div className="actions">
             <Link className="button" to="/projects/" viewTransition>See my projects</Link>
             <a className="button quiet" href="#contact">Contact me</a>
           </div>
         </div>
+        <p className="hero-note">I build finance automation, business software and AI agents in Bangladesh.</p>
+      </div>
+    </section>
+  );
+}
+
+function Statement() {
+  return (
+    <section className="statement-band">
+      <div className="wrap">
+        <h2>{site.tagline.split(' ').map((word, i) => <span key={i} style={{ '--i': i }}>{word} </span>)}</h2>
         <Reconcile />
       </div>
     </section>
@@ -29,14 +40,23 @@ function Hero() {
 }
 
 function Projects() {
+  const rail = useRef(null);
+  const slide = (way) => rail.current.scrollBy({ left: way * rail.current.firstElementChild.offsetWidth, behavior: 'smooth' });
   return (
     <section className="section">
       <div className="wrap">
         <div className="section-head" data-reveal>
           <h2>Finance systems and AI agents</h2>
-          <Link className="text-link" to="/projects/" viewTransition>See all projects</Link>
+          <div className="rail-buttons">
+            {[[-1, 'Previous projects', 'M15 5 8 12l7 7'], [1, 'More projects', 'm9 5 7 7-7 7']].map(([way, label, d]) => (
+              <button type="button" key={label} aria-label={label} onClick={() => slide(way)}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="featured">
+      </div>
+        <div className="rail" ref={rail}>
           {projects.filter((p) => p.featured).map((p) => (
             <article className="project" key={p.slug} data-reveal>
               <ProjectArt kind={p.art} name={p.slug} image={p.cover} />
@@ -48,6 +68,7 @@ function Projects() {
             </article>
           ))}
         </div>
+      <div className="wrap">
         <ul className="more-projects">
           {projects.filter((p) => !p.featured).map((p) => (
             <li key={p.slug} data-reveal>
@@ -57,6 +78,7 @@ function Projects() {
             </li>
           ))}
         </ul>
+        <Link className="button quiet all-projects" to="/projects/" viewTransition>See all projects</Link>
       </div>
     </section>
   );
@@ -122,5 +144,5 @@ function Article() {
 }
 
 export default function Home() {
-  return (<><Hero /><Projects /><Skills /><About /><Article /><ContactBand /></>);
+  return (<><Hero /><Statement /><Projects /><Skills /><About /><Article /><ContactBand /></>);
 }

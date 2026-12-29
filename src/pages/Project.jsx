@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import ProjectArt, { artTheme } from '../components/ProjectArt.jsx';
+import ProjectArt from '../components/ProjectArt.jsx';
 import Missing from '../components/Missing.jsx';
 import Status from '../components/Status.jsx';
 import Soon from './Soon.jsx';
@@ -22,19 +22,18 @@ export default function Project() {
 
   const p = projects[index];
   const next = projects[(index + 1) % projects.length];
-  const theme = artTheme(p.art);
   const planned = p.status === 'Coming soon';
   const Demo = demos[slug];
 
   return (
     <article key={slug}>
-      <header className={`project-hero${theme.dark ? ' dark' : ''}`} style={{ background: theme.background }}>
+      <header className="project-hero">
         <div className="wrap project in">
           <div className="hero-text">
             <Link className="back" to="/projects/" viewTransition>All projects</Link>
             <h1>{p.title}</h1>
             <p>{p.summary}</p>
-            {Demo && !planned && <a className={`button${theme.dark ? ' quiet' : ''}`} href="#demo">Try the live demo</a>}
+            {Demo && !planned && <a className="button" href="#demo">Try the live demo</a>}
           </div>
           <ProjectArt kind={p.art} name={p.slug} image={p.cover} />
         </div>
