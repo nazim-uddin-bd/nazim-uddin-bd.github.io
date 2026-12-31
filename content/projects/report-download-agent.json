@@ -23,7 +23,24 @@
     "pywinauto"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
-  "video": "",
+  "screenshots": [
+    {
+      "image": "/images/report-agent-real-running.webp",
+      "caption": "The real control window with an imitation old program and invented data: the report is saved for one business after another"
+    },
+    {
+      "image": "/images/report-agent-real-log.webp",
+      "caption": "The real control window with an imitation old program and invented data: the log shows which reports were saved and which business was skipped"
+    },
+    {
+      "image": "/images/report-agent-real-saved.webp",
+      "caption": "The real control window with an imitation old program and invented data: one saved Excel report, shown as a table"
+    },
+    {
+      "image": "/images/report-agent-real-vouchers.webp",
+      "caption": "The real control window with an imitation old program and invented data: vouchers from an Excel list, in test mode without printing"
+    }
+  ],
+  "video": "/videos/report-download-tour.mp4",
   "demo": ""
 }
