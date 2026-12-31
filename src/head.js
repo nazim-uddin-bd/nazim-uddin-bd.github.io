@@ -1,4 +1,4 @@
-import { site, projects } from './content.js';
+import { site, projects, articles } from './content.js';
 
 const pages = {
   '/': {
@@ -12,6 +12,9 @@ const pages = {
 };
 for (const p of projects) {
   pages[`/projects/${p.slug}/`] = { title: `${p.title} | ${site.name}`, description: p.summary };
+}
+for (const a of articles) {
+  pages[`/blog/${a.slug}/`] = { title: `${a.title} | ${site.name}`, description: a.summary, type: 'article', image: a.image };
 }
 
 export const routePaths = Object.keys(pages);

@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router';
 import ProjectArt from '../components/ProjectArt.jsx';
 import Missing from '../components/Missing.jsx';
 import Status from '../components/Status.jsx';
-import Soon from './Soon.jsx';
+import NotFound from './NotFound.jsx';
 import { projects } from '../content.js';
 import { demos } from '../demos/index.js';
 
@@ -18,7 +18,7 @@ function Video({ url, title }) {
 export default function Project() {
   const { slug } = useParams();
   const index = projects.findIndex((p) => p.slug === slug);
-  if (index < 0) return <Soon title="Page not found" />;
+  if (index < 0) return <NotFound />;
 
   const p = projects[index];
   const next = projects[(index + 1) % projects.length];

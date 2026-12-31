@@ -7,16 +7,16 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const template = await readFile('dist/index.html', 'utf8');
 
 async function page(path, file) {
-  const { title, description } = headFor(path);
+  const { title, description, type = 'website', image } = headFor(path);
   const url = site.siteUrl + path;
   const head = `<title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${url}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${type}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${site.siteUrl}/og.png" />
+    <meta property="og:image" content="${site.siteUrl}${esc(image || '/og.png')}" />
     <meta name="twitter:card" content="summary_large_image" />`;
   const app = await render(path);
   const html = template.replace('<!--head-->', () => head).replace('<!--app-->', () => app);

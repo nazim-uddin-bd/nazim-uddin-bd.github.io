@@ -132,7 +132,7 @@ function Article() {
         <h2>Latest article</h2>
         {latest ? (
           <>
-            <h3 className="article-title">{latest.title}</h3>
+            <h3 className="article-title"><Link to={`/blog/${latest.slug}/`} viewTransition>{latest.title}</Link></h3>
             <p>{formatDate(latest.date)}</p>
             <p>{latest.summary}</p>
           </>
