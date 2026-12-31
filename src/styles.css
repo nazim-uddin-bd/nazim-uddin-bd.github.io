@@ -34,7 +34,7 @@ a { color: inherit; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--raised); border-bottom: 1px solid var(--line); view-transition-name: header; }
 .header-row { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
-.brand { display: flex; align-items: center; gap: .7rem; font-weight: 650; font-stretch: 112%; color: var(--strong); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .7rem; font-weight: 650; color: var(--strong); text-decoration: none; }
 .logo path { stroke-dasharray: 80; }
 .brand:hover .logo path { animation: draw .9s var(--ease); }
 .logo-u { animation-delay: .15s; }
@@ -45,10 +45,16 @@ a { color: inherit; }
 .menu-button { display: none; min-height: 44px; padding: 0 1rem; border: 2px solid var(--strong); border-radius: 9px; background: none; font: inherit; font-weight: 600; color: var(--strong); }
 
 /* Hero */
+/* The still picture sits exactly where the 3D version is drawn: same centre, same scale (see Monolith.jsx). */
+.sculpture { position: absolute; left: 54%; top: 30%; width: 194.4vw; height: 127.8%; transform: translate(-50%, -50%); object-fit: contain; transition: opacity 1.2s; }
+.sculpture.gone { opacity: 0; transition-delay: .5s; }
+@media (min-width: 901px) {
+  .sculpture { left: 73.5%; top: 38%; width: auto; height: 161.1%; aspect-ratio: 1; }
+}
 .hero { position: relative; overflow: hidden; }
 .monolith { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.8s; }
 .monolith.lit { opacity: 1; }
-.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 2rem 3.5rem; align-items: end; min-height: min(860px, calc(100svh - 72px)); padding-block: 3.5rem 4rem; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 2rem 3.5rem; align-items: end; min-height: min(860px, calc(100svh - 72px)); padding-block: 3.5rem 6.5rem; }
 h1 { font-size: clamp(3.6rem, 10vw, 8.2rem); line-height: .92; font-weight: 300; letter-spacing: -.045em; }
 .positioning { margin-top: 1.4rem; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--link); }
 .hero-note { font-size: 1.1rem; color: var(--link); }
@@ -66,7 +72,7 @@ h1 { font-size: clamp(3.6rem, 10vw, 8.2rem); line-height: .92; font-weight: 300;
   .js .statement-band h2 { view-timeline: --words; }
   .js .statement-band h2 span { animation: light linear both; animation-timeline: --words; animation-range: entry calc(30% + var(--i) * 12%) entry calc(75% + var(--i) * 12%); }
 }
-@keyframes light { from { opacity: .16; } }
+@keyframes light { from { opacity: .45; } }
 
 .reconcile { background: var(--panel); color: #fff; border-radius: 16px; overflow: hidden; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .js .reconcile { animation: rise .9s .2s var(--ease) both; }
@@ -257,7 +263,7 @@ img.project-art { object-fit: cover; }
 .next-project { background: var(--ground); }
 .next-project a { display: block; padding: 2.8rem 0; color: var(--strong); text-decoration: none; }
 .next-project span { display: block; font-weight: 600; }
-.next-project strong { display: inline-block; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.15; font-stretch: 112%; transition: transform .4s var(--ease); }
+.next-project strong { display: inline-block; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.15; transition: transform .4s var(--ease); }
 .next-project a:hover strong { transform: translateX(16px); }
 
 /* Live demos: shared layout, then the fixed asset chart */
@@ -456,6 +462,8 @@ img.project-art { object-fit: cover; }
 #site-nav a { color: var(--link); }
 .filter span { border-radius: 99px; }
 
+.demo-wait { min-height: 40rem; }
+
 /* Blog */
 .blog { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(4rem, 9vw, 7rem); }
 .blog h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
@@ -562,6 +570,7 @@ img.project-art { object-fit: cover; }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 1.8rem; align-content: end; padding-block: 45svh 3rem; }
+  .hero-note { padding-right: 4.5rem; }
   .reconcile { max-width: 480px; width: 100%; }
   .statement-band .wrap { grid-template-columns: minmax(0, 1fr); }
   .project-art { height: auto; }
@@ -615,7 +624,7 @@ img.project-art { object-fit: cover; }
 }
 @media print {
   :root { --ground: #fff; --panel: #eef8fa; --raised: #fff; --strong: #003135; --body: #1f4145; --link: #024950; --line: #afdde5; color-scheme: light; }
-  .monolith { display: none; }
+  .monolith, .sculpture { display: none; }
   .js h2[data-reveal] { clip-path: none; }
   .site-header, .site-footer, .contact, .chat, .js .chat-open, .button { display: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; }

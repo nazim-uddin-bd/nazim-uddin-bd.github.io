@@ -3,6 +3,7 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
 import { routes } from './routes.jsx';
 
 export { headFor, routePaths } from './head.js';
+export { structuredFor, lastChanged } from './structured.js';
 export { site } from './content.js';
 
 export async function render(path) {

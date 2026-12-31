@@ -5,6 +5,7 @@ import Status from '../components/Status.jsx';
 import NotFound from './NotFound.jsx';
 import { projects } from '../content.js';
 import { demos } from '../demos/index.js';
+import Demo from '../demos/Demo.jsx';
 
 function Video({ url, title }) {
   const youtube = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
@@ -23,7 +24,7 @@ export default function Project() {
   const p = projects[index];
   const next = projects[(index + 1) % projects.length];
   const planned = p.status === 'Coming soon';
-  const Demo = demos[slug];
+  const hasDemo = Boolean(demos[slug]);
 
   return (
     <article key={slug}>
@@ -33,7 +34,7 @@ export default function Project() {
             <Link className="back" to="/projects/" viewTransition>All projects</Link>
             <h1>{p.title}</h1>
             <p>{p.summary}</p>
-            {Demo && !planned && <a className="button" href="#demo">Try the live demo</a>}
+            {hasDemo && !planned && <a className="button" href="#demo">Try the live demo</a>}
           </div>
           <ProjectArt kind={p.art} name={p.slug} image={p.cover} />
         </div>
@@ -59,10 +60,12 @@ export default function Project() {
 
       {!planned && (
         <div className="wrap media">
-          <section id="demo" data-reveal>
-            <h2>Live demo</h2>
-            {Demo ? <Demo /> : p.demo ? <a className="button" href={p.demo}>Open the demo</a> : <p>A small demo with sample data will be added in Phase 4.</p>}
-          </section>
+          {(hasDemo || p.demo) && (
+            <section id="demo" data-reveal>
+              <h2>Live demo</h2>
+              {hasDemo ? <Demo slug={slug} /> : <a className="button" href={p.demo}>Open the demo</a>}
+            </section>
+          )}
           <section data-reveal>
             <h2>Screenshots</h2>
             {p.screenshots.length ? (

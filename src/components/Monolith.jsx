@@ -5,12 +5,11 @@ import { useEffect, useRef } from 'react';
 const vertex = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const fragment = `
 precision highp float;
-uniform vec2 size, light, shift; uniform float time, zoom;
+uniform vec2 size, light, shift; uniform float zoom;
 float box(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.015; }
 float map(vec3 p){
   float d=min(box(p-vec3(0.,1.5,0.),vec3(2.35,.17,.6)),box(p-vec3(0.,-1.2,0.),vec3(.15,2.6,.6)));
-  float grow=1.-pow(1.-clamp(time*.45,0.,1.),3.);
-  vec3 w=(p.x<0.?vec3(.82,.42,.6):vec3(.5,.76,.58))*grow+.001;
+  vec3 w=(p.x<0.?vec3(.82,.42,.6):vec3(.5,.76,.58));
   p.x=abs(p.x);
   d=min(d,box(p-vec3(.26+w.x,.82,0.),vec3(w.x,.17,.42)));
   d=min(d,box(p-vec3(.26+w.y,.2,0.),vec3(w.y,.17,.42)));
@@ -43,11 +42,11 @@ void main(){
   gl_FragColor=vec4(pow(c,vec3(.85))*fade,fade);
 }`;
 
-export default function Monolith() {
+export default function Monolith({ ready }) {
   const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!gl) return;
     const program = gl.createProgram();
     for (const [type, code] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -57,71 +56,84 @@ export default function Monolith() {
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const corner = gl.getAttribLocation(program, 'a');
-    gl.enableVertexAttribArray(corner);
-    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-    const at = Object.fromEntries(['size', 'light', 'shift', 'time', 'zoom'].map((k) => [k, gl.getUniformLocation(program, k)]));
-
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0, visible = true, began = 0, last = 0, budget = 420000, slow = 0;
-    const light = { x: 0, y: 0, tx: 0, ty: 0 };
-    const resize = () => {
-      const { clientWidth: w, clientHeight: h } = canvas;
-      const scale = Math.min(window.devicePixelRatio || 1, Math.sqrt(budget / (w * h || 1)));
-      canvas.width = Math.max(1, Math.round(w * scale));
-      canvas.height = Math.max(1, Math.round(h * scale));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      const wide = w > 900;
-      gl.uniform2f(at.size, canvas.width, canvas.height);
-      gl.uniform2f(at.shift, wide ? (w / h) * 0.235 : 0.02, wide ? 0.12 : 0.2);
-      gl.uniform1f(at.zoom, wide ? 1.45 : Math.min(1.15, (w / h) * 1.75));
+    // Let the graphics card prepare the drawing in the background instead of freezing the page.
+    const background = gl.getExtension('KHR_parallel_shader_compile');
+    let stop, wait;
+    const begin = () => {
+      if (background && !gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)) wait = setTimeout(begin, 50);
+      else if (gl.getProgramParameter(program, gl.LINK_STATUS)) stop = run(gl, program, canvas, ready);
     };
-    const draw = (now) => {
-      const seconds = (now - began) / 1000;
-      const drift = Math.sin(seconds * 0.35);
-      gl.uniform1f(at.time, still.matches ? 9 : seconds);
-      gl.uniform2f(at.light, light.x + (still.matches ? 0 : drift * 0.22), light.y);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      canvas.classList.add('lit');
-    };
-    const loop = (now) => {
-      began ||= now;
-      frame = 0;
-      if (still.matches) return draw(now);
-      if (now - last > 30) {
-        // On a slow device, draw fewer pixels.
-        slow = last && now - last > 60 && now - last < 400 ? slow + 1 : 0;
-        if (slow > 6 && budget > 90000) { budget *= 0.6; slow = 0; resize(); }
-        last = now;
-        light.x += (light.tx - light.x) * 0.07;
-        light.y += (light.ty - light.y) * 0.07;
-        draw(now);
-      }
-      if (visible) frame = requestAnimationFrame(loop);
-    };
-    const start = () => { if (!frame) { last = 0; frame = requestAnimationFrame(loop); } };
-    const move = (e) => {
-      light.tx = (e.clientX / window.innerWidth) * 2 - 1;
-      light.ty = 1 - (e.clientY / window.innerHeight) * 2;
-    };
-    const sized = new ResizeObserver(() => { resize(); start(); });
-    const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
-    sized.observe(canvas);
-    seen.observe(canvas);
-    still.addEventListener('change', start);
-    window.addEventListener('pointermove', move, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      visible = false;
-      sized.disconnect();
-      seen.disconnect();
-      still.removeEventListener('change', start);
-      window.removeEventListener('pointermove', move);
-    };
+    begin();
+    return () => { clearTimeout(wait); stop?.(); };
   }, []);
   return <canvas ref={ref} className="monolith" aria-hidden="true" />;
+}
+
+function run(gl, program, canvas, ready) {
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const corner = gl.getAttribLocation(program, 'a');
+  gl.enableVertexAttribArray(corner);
+  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+  const at = Object.fromEntries(['size', 'light', 'shift', 'zoom'].map((k) => [k, gl.getUniformLocation(program, k)]));
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, visible = true, began = 0, last = 0, budget = 420000, slow = 0, tired = false;
+  const light = { x: 0, y: 0, tx: 0, ty: 0 };
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = canvas;
+    const scale = Math.min(window.devicePixelRatio || 1, Math.sqrt(budget / (w * h || 1)));
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    const wide = w > 900;
+    gl.uniform2f(at.size, canvas.width, canvas.height);
+    gl.uniform2f(at.shift, (w / h) * (wide ? 0.235 : 0.04), wide ? 0.12 : 0.2);
+    gl.uniform1f(at.zoom, wide ? 1.45 : Math.min(1.15, (w / h) * 1.75));
+  };
+  const draw = (now) => {
+    const seconds = (now - began) / 1000;
+    const drift = Math.sin(seconds * 0.35);
+    gl.uniform2f(at.light, light.x + (still.matches ? 0 : drift * 0.22), light.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!canvas.classList.contains('lit')) { canvas.classList.add('lit'); ready(); }
+  };
+  const loop = (now) => {
+    began ||= now;
+    frame = 0;
+    if (still.matches) return draw(now);
+    if (now - last > 30) {
+      // On a slow device, draw fewer pixels.
+      slow = last && now - last > 60 && now - last < 400 ? slow + 1 : 0;
+      if (slow > 6) {
+        if (budget > 90000) { budget *= 0.6; slow = 0; resize(); }
+        else tired = true; // still slow: keep the last picture and stop moving
+      }
+      last = now;
+      light.x += (light.tx - light.x) * 0.07;
+      light.y += (light.ty - light.y) * 0.07;
+      draw(now);
+    }
+    if (visible && !tired) frame = requestAnimationFrame(loop);
+  };
+  const start = () => { if (!frame) { last = 0; frame = requestAnimationFrame(loop); } };
+  const move = (e) => {
+    light.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    light.ty = 1 - (e.clientY / window.innerHeight) * 2;
+  };
+  const sized = new ResizeObserver(() => { resize(); start(); });
+  const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
+  sized.observe(canvas);
+  seen.observe(canvas);
+  still.addEventListener('change', start);
+  window.addEventListener('pointermove', move, { passive: true });
+  return () => {
+    cancelAnimationFrame(frame);
+    visible = false;
+    sized.disconnect();
+    seen.disconnect();
+    still.removeEventListener('change', start);
+    window.removeEventListener('pointermove', move);
+  };
 }

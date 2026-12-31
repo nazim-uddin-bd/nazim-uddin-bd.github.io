@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useRef } from 'react';
-import Monolith from '../components/Monolith.jsx';
+import Sculpture from '../components/Sculpture.jsx';
 import Reconcile from '../components/Reconcile.jsx';
 import ProjectArt from '../components/ProjectArt.jsx';
 import Logo from '../components/Logo.jsx';
@@ -12,7 +12,7 @@ import { site, skills, projects, articles, formatDate } from '../content.js';
 function Hero() {
   return (
     <section className="hero">
-      <Monolith />
+      <Sculpture />
       <div className="wrap hero-grid">
         <div className="hero-text">
           <h1>{site.name}</h1>
