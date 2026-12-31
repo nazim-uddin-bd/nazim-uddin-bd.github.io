@@ -362,10 +362,12 @@ content:
       - name: yearsOfExperience
         label: Years of experience
         type: number
+        required: true
         description: Enter only the number. The website adds the plus sign, for example 13+.
       - name: experienceAreas
         label: Areas of experience
         type: string
+        required: true
         description: 'Completes the sentence "I have 13+ years of experience in ...". Do not enter your employer.'
       - name: profile
         label: Short profile

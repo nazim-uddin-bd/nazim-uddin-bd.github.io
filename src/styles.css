@@ -23,7 +23,6 @@ a { color: inherit; }
 .wrap { width: min(100% - 2.5rem, 1160px); margin-inline: auto; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; background: var(--raised); padding: .6rem 1rem; }
 .skip:focus { top: 1rem; }
-.missing { display: inline-block; padding: .05em .45em; border: 1.5px dashed currentColor; border-radius: 5px; font-size: .85em; line-height: 1.4; color: var(--warn); background: var(--raised); }
 
 /* Buttons and links */
 .button { display: inline-flex; align-items: center; min-height: 50px; padding: .5rem 1.6rem; border: 0; border-radius: 99px; background: var(--soft); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform .25s var(--ease), background .2s, box-shadow .25s var(--ease); }

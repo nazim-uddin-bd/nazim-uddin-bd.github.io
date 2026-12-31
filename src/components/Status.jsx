@@ -1,6 +1,4 @@
-import Missing from './Missing.jsx';
-
 export default function Status({ value }) {
-  if (!value) return <Missing>confirm status</Missing>;
+  if (!value) return null;
   return <span className={`status status-${value.toLowerCase().replace(/ /g, '-')}`}>{value}</span>;
 }

@@ -1,6 +1,5 @@
 import ContactBand from '../components/ContactBand.jsx';
 import Logo from '../components/Logo.jsx';
-import Missing from '../components/Missing.jsx';
 import { certificates, experience, site, skills } from '../content.js';
 
 const groups = [
@@ -31,9 +30,9 @@ export default function About() {
         <div className="wrap">
           <div className="hero-text">
             <h1>About me</h1>
-            <p>{site.profile || <Missing>short profile</Missing>}</p>
+            {site.profile && <p>{site.profile}</p>}
             <div className="actions">
-              {site.cvFile ? <a className="button" href={site.cvFile} download>Download my CV (PDF)</a> : <Missing>CV file</Missing>}
+              {site.cvFile && <a className="button" href={site.cvFile} download>Download my CV (PDF)</a>}
               <a className="button quiet" href="#contact">Contact me</a>
             </div>
           </div>
@@ -47,7 +46,6 @@ export default function About() {
         <div className="wrap">
           <h2 data-reveal>Work experience</h2>
           <div className="jobs">
-            {experience.length === 0 && <Missing>work experience</Missing>}
             {experience.map((job) => (
               <article className="job" key={job.slug} data-reveal>
                 <p>{job.period}</p>

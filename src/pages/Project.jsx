@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router';
 import ProjectArt from '../components/ProjectArt.jsx';
-import Missing from '../components/Missing.jsx';
 import Status from '../components/Status.jsx';
 import NotFound from './NotFound.jsx';
 import { projects } from '../content.js';
@@ -42,18 +41,20 @@ export default function Project() {
 
       <div className="wrap project-body">
         <div className="story">
-          <section data-reveal><h2>The problem</h2><p>{p.problem || <Missing>the problem</Missing>}</p></section>
-          <section data-reveal>
-            <h2>The solution</h2>
-            <p>{p.solution || <Missing>the solution</Missing>}</p>
-            {p.points.length > 0 && <ul className="points">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>}
-          </section>
-          <section data-reveal><h2>The result</h2><p>{p.result || <Missing>the result</Missing>}</p></section>
+          {p.problem && <section data-reveal><h2>The problem</h2><p>{p.problem}</p></section>}
+          {(p.solution || p.points.length > 0) && (
+            <section data-reveal>
+              <h2>The solution</h2>
+              {p.solution && <p>{p.solution}</p>}
+              {p.points.length > 0 && <ul className="points">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>}
+            </section>
+          )}
+          {p.result && <section data-reveal><h2>The result</h2><p>{p.result}</p></section>}
         </div>
         <dl className="facts" data-reveal>
-          <div><dt>Status</dt><dd><Status value={p.status} /></dd></div>
+          {p.status && <div><dt>Status</dt><dd><Status value={p.status} /></dd></div>}
           <div><dt>Category</dt><dd>{p.categories.join(', ')}</dd></div>
-          {!planned && <div><dt>Tools used</dt><dd>{p.tools.length ? p.tools.join(', ') : <Missing>tools used</Missing>}</dd></div>}
+          {!planned && p.tools.length > 0 && <div><dt>Tools used</dt><dd>{p.tools.join(', ')}</dd></div>}
           {!planned && p.role && <div><dt>My role</dt><dd>{p.role}</dd></div>}
         </dl>
       </div>

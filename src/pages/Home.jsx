@@ -4,7 +4,6 @@ import Sculpture from '../components/Sculpture.jsx';
 import Reconcile from '../components/Reconcile.jsx';
 import ProjectArt from '../components/ProjectArt.jsx';
 import Logo from '../components/Logo.jsx';
-import Missing from '../components/Missing.jsx';
 import Status from '../components/Status.jsx';
 import ContactBand from '../components/ContactBand.jsx';
 import { site, skills, projects, articles, formatDate } from '../content.js';
@@ -112,10 +111,9 @@ function About() {
           {site.photo ? <img src={site.photo} alt={site.name} width="420" height="480" loading="lazy" /> : <Logo size={150} />}
         </div>
         <div data-reveal>
-          <h2>{site.yearsOfExperience ? `${site.yearsOfExperience}+` : <Missing>number of</Missing>} years of experience, now building the tools too</h2>
+          <h2>{site.yearsOfExperience}+ years of experience, now building the tools too</h2>
           <p>
-            I am {site.name}. I have {site.yearsOfExperience ? `${site.yearsOfExperience}+` : <Missing>number of</Missing>} years of experience in{' '}
-            {site.experienceAreas || <Missing>areas of experience</Missing>}. I also build software and AI agents for finance work.
+            I am {site.name}. I have {site.yearsOfExperience}+ years of experience in {site.experienceAreas}. I also build software and AI agents for finance work.
           </p>
           <Link className="text-link" to="/about/" viewTransition>Read about my experience</Link>
         </div>
@@ -136,7 +134,7 @@ function Article() {
             <p>{formatDate(latest.date)}</p>
             <p>{latest.summary}</p>
           </>
-        ) : <p className="article-title"><Missing>title of your first article</Missing></p>}
+        ) : <p>The first article is coming soon.</p>}
         <Link className="text-link" to="/blog/" viewTransition>Go to the blog</Link>
       </div>
     </section>
