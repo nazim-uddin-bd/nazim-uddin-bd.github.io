@@ -11,7 +11,7 @@ function Video({ url, title }) {
   return youtube ? (
     <iframe src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={`Video: ${title}`} loading="lazy" allowFullScreen />
   ) : (
-    <video src={url} controls preload="metadata" aria-label={`Video: ${title}`} />
+    <video src={url} poster={url.replace(/\.mp4$/, '.webp')} controls playsInline preload="none" aria-label={`Video: ${title}`} />
   );
 }
 

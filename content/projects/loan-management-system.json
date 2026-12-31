@@ -25,6 +25,22 @@
   "role": "Designed and built it alone, using AI-assisted development",
   "screenshots": [
     {
+      "image": "/images/loan-real-dashboard.webp",
+      "caption": "The real system with invented data: the dashboard, with limits and loans that mature soon"
+    },
+    {
+      "image": "/images/loan-real-interest.webp",
+      "caption": "The real system with invented data: monthly interest for each loan, shared between units"
+    },
+    {
+      "image": "/images/loan-real-journal.webp",
+      "caption": "The real system with invented data: the interest journal, waiting for a second person to approve it"
+    },
+    {
+      "image": "/images/loan-real-report.webp",
+      "caption": "The real system with invented data: the cost of each unit for the month"
+    },
+    {
       "image": "/images/loan-dashboard.webp",
       "caption": "The demo dashboard shows loans in three currencies, with one total in BDT"
     },
@@ -33,7 +49,7 @@
       "caption": "A monthly interest journal in the demo, prepared by one person and approved by another"
     }
   ],
-  "video": "",
+  "video": "/videos/loan-management-tour.mp4",
   "art": "loans",
   "featured": true,
   "order": 2,

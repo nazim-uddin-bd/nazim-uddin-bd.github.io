@@ -92,12 +92,12 @@ content:
             type: string
             required: true
       - name: video
-        label: YouTube link
+        label: Video
         type: string
-        description: Upload the video to YouTube, then paste its link here. Sample data only.
+        description: Paste a YouTube link. A video already in the website starts with /videos/. Sample data only.
         pattern:
-          regex: '^https://.+$'
-          message: The link must start with https://
+          regex: '^(https://.+|/videos/.+\.mp4)$'
+          message: The link must start with https:// or /videos/
       - name: art
         label: Drawing
         type: select
