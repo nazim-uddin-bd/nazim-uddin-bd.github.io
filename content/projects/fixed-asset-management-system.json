@@ -29,10 +29,26 @@
   "role": "Designed and built it alone, using AI-assisted development",
   "screenshots": [
     {
+      "image": "/images/fixed-asset-real-dashboard.webp",
+      "caption": "The real system with invented data: the dashboard, with cost, depreciation and book value by category"
+    },
+    {
+      "image": "/images/fixed-asset-real-depreciation.webp",
+      "caption": "The real system with invented data: December depreciation for every asset, shown before it is posted"
+    },
+    {
+      "image": "/images/fixed-asset-real-approval.webp",
+      "caption": "The real system with invented data: a posting that waits for a second person to approve it"
+    },
+    {
+      "image": "/images/fixed-asset-real-movement.webp",
+      "caption": "The real system with invented data: the yearly movement of each category, from opening to closing balance"
+    },
+    {
       "image": "/images/fixed-asset-depreciation.webp",
       "caption": "The demo works out depreciation for each year and shows the value that is left"
     }
   ],
-  "video": "",
+  "video": "/videos/fixed-asset-management-tour.mp4",
   "demo": ""
 }
