@@ -5,8 +5,7 @@
     "Manufacturing cost by product",
     "Weighted average method",
     "Excel import",
-    "Factory overhead by man-hour",
-    "Locked periods"
+    "Factory overhead by man-hour"
   ],
   "categories": [
     "Finance",
@@ -28,6 +27,22 @@
   "role": "Designed and built it alone, using AI-assisted development",
   "screenshots": [
     {
+      "image": "/images/sku-costing-real-sku.webp",
+      "caption": "The real system with invented data: the final cost sheet, with material, packing and overhead cost for one unit of each product. No selling prices are entered here, so the GP (margin) columns do not apply"
+    },
+    {
+      "image": "/images/sku-costing-real-average.webp",
+      "caption": "The real system with invented data: the weighted average price of each raw material"
+    },
+    {
+      "image": "/images/sku-costing-real-overhead.webp",
+      "caption": "The real system with invented data: factory overhead per man-hour, by product group"
+    },
+    {
+      "image": "/images/sku-costing-real-import.webp",
+      "caption": "The real system with invented data: purchases read from an Excel file, with the columns matched automatically"
+    },
+    {
       "image": "/images/sku-cost-of-one.webp",
       "caption": "The demo shows the material, packing and overhead cost of one notebook"
     },
@@ -36,6 +51,6 @@
       "caption": "Two paper purchases at different prices, with the weighted average"
     }
   ],
-  "video": "",
+  "video": "/videos/sku-costing-tour.mp4",
   "demo": ""
 }
