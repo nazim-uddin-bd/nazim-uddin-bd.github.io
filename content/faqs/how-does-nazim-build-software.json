@@ -1,0 +1,20 @@
+{
+  "title": "How does Nazim build software?",
+  "answer": "Nazim designs, builds and deploys the systems through AI-assisted development with Claude Code, and brings the finance knowledge that decides how each system must work.",
+  "words": [
+    "how built",
+    "ai assisted",
+    "claude",
+    "claude code",
+    "developer",
+    "programmer",
+    "method",
+    "process"
+  ],
+  "buttons": [
+    "Projects page"
+  ],
+  "suggested": false,
+  "order": 10,
+  "hidden": false
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Where is Nazim based?",
+  "answer": "Nazim is based in Bangladesh.",
+  "words": [
+    "location",
+    "country",
+    "city",
+    "dhaka",
+    "address",
+    "live",
+    "located",
+    "bangladesh"
+  ],
+  "buttons": [
+    "Contact page"
+  ],
+  "suggested": false,
+  "order": 16,
+  "hidden": false
+}

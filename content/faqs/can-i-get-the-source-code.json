@@ -1,0 +1,18 @@
+{
+  "title": "Can I get the source code?",
+  "answer": "No. The source code of the projects is private. The project pages explain what each system does and which tools it uses.",
+  "words": [
+    "source code",
+    "code",
+    "github",
+    "repository",
+    "open source",
+    "download the software"
+  ],
+  "buttons": [
+    "Projects page"
+  ],
+  "suggested": false,
+  "order": 14,
+  "hidden": false
+}

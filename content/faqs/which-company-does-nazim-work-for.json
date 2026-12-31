@@ -1,0 +1,22 @@
+{
+  "title": "Which company does Nazim work for?",
+  "answer": "Company names are not shown on this website. You can ask Nazim directly.",
+  "words": [
+    "employer",
+    "current company",
+    "company name",
+    "office",
+    "organisation",
+    "workplace",
+    "client",
+    "clients",
+    "customers"
+  ],
+  "buttons": [
+    "About page",
+    "Email"
+  ],
+  "suggested": false,
+  "order": 15,
+  "hidden": false
+}

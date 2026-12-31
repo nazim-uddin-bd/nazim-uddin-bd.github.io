@@ -264,6 +264,54 @@ content:
         type: boolean
         default: false
 
+  - name: faqs
+    label: Chatbot answers
+    type: collection
+    path: content/faqs
+    filename: '{primary}.json'
+    subfolders: false
+    create: { label: Add an answer }
+    view:
+      fields: [title, suggested, order]
+      primary: title
+      sort: [order, title]
+      search: [title, answer]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Question
+        type: string
+        required: true
+        description: Write it the way a visitor would ask it.
+      - name: answer
+        label: Answer
+        type: text
+        required: true
+        description: 'Two or three sentences. Do not enter your employer, prices or company figures. {years} and {areas} are filled in from "My details, photo and CV".'
+      - name: words
+        label: Other words visitors may use
+        type: string
+        list: true
+        description: These help the chatbot find this answer. For example, resume for a question about your CV. Bangla words also work.
+      - name: buttons
+        label: Buttons under the answer
+        type: select
+        options: { multiple: true, values: [WhatsApp, Email, Call, LinkedIn, Book a meeting, Contact page, Projects page, About page, Download CV] }
+      - name: suggested
+        label: Show as a suggested question
+        type: boolean
+        default: false
+        description: Suggested questions are shown when the chat opens. Choose about five.
+      - name: order
+        label: Position in the list
+        type: number
+        description: 1 comes first.
+      - name: hidden
+        label: Hide from the website
+        type: boolean
+        default: false
+        description: The file can still be seen in the public GitHub repository, so never keep private notes here.
+
   - name: skills
     label: Skills
     type: file

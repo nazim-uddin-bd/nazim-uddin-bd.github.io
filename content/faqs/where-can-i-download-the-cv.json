@@ -1,0 +1,18 @@
+{
+  "title": "Where can I download the CV?",
+  "answer": "The button below downloads the CV as a PDF.",
+  "words": [
+    "cv",
+    "resume",
+    "curriculum vitae",
+    "biodata",
+    "pdf"
+  ],
+  "buttons": [
+    "Download CV",
+    "About page"
+  ],
+  "suggested": true,
+  "order": 7,
+  "hidden": false
+}

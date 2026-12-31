@@ -1,0 +1,22 @@
+{
+  "title": "Can Nazim help with tax and VAT?",
+  "answer": "Nazim is a qualified Income Tax Practitioner and works with income tax, TDS, VDS, VAT and customs duty. This assistant cannot give tax advice, so please send your question to Nazim directly.",
+  "words": [
+    "income tax",
+    "tax return",
+    "tax advice",
+    "vat return",
+    "tds",
+    "vds",
+    "customs duty",
+    "tax consultant",
+    "nbr"
+  ],
+  "buttons": [
+    "WhatsApp",
+    "Email"
+  ],
+  "suggested": false,
+  "order": 11,
+  "hidden": false
+}

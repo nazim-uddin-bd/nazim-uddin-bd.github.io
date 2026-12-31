@@ -1,0 +1,30 @@
+{
+  "title": "How can I contact Nazim?",
+  "answer": "Use the buttons below, or write from the Contact page.",
+  "words": [
+    "contact",
+    "reach",
+    "phone",
+    "telephone",
+    "mobile number",
+    "call",
+    "whatsapp",
+    "email",
+    "mail address",
+    "message",
+    "talk",
+    "speak",
+    "get in touch",
+    "linkedin"
+  ],
+  "buttons": [
+    "WhatsApp",
+    "Email",
+    "Call",
+    "Contact page",
+    "LinkedIn"
+  ],
+  "suggested": true,
+  "order": 5,
+  "hidden": false
+}

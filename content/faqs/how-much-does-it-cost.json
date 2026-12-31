@@ -1,0 +1,28 @@
+{
+  "title": "How much does it cost?",
+  "answer": "Prices are not shown on this website. Send a message describing the work, and ask Nazim for a price.",
+  "words": [
+    "price",
+    "prices",
+    "pricing",
+    "cost",
+    "charge",
+    "fee",
+    "fees",
+    "rate",
+    "rates",
+    "quotation",
+    "quote",
+    "expensive",
+    "cheap",
+    "payment",
+    "how much"
+  ],
+  "buttons": [
+    "WhatsApp",
+    "Email"
+  ],
+  "suggested": false,
+  "order": 13,
+  "hidden": false
+}

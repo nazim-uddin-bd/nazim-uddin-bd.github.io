@@ -1,0 +1,23 @@
+{
+  "title": "Can I try the projects?",
+  "answer": "Yes. Several project pages have a live demo that runs in your browser. The data in every demo is invented, and nothing you type in a demo is saved or sent.",
+  "words": [
+    "demo",
+    "demos",
+    "live demo",
+    "test",
+    "sample",
+    "see your work",
+    "portfolio",
+    "examples",
+    "real data",
+    "screenshots",
+    "video"
+  ],
+  "buttons": [
+    "Projects page"
+  ],
+  "suggested": true,
+  "order": 4,
+  "hidden": false
+}

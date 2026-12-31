@@ -1,0 +1,22 @@
+{
+  "title": "Can I book a meeting?",
+  "answer": "Yes. Send a message to agree a time, or use the booking button if it is shown below.",
+  "words": [
+    "meeting",
+    "appointment",
+    "schedule",
+    "book",
+    "calendar",
+    "zoom",
+    "interview",
+    "discuss"
+  ],
+  "buttons": [
+    "Book a meeting",
+    "WhatsApp",
+    "Email"
+  ],
+  "suggested": false,
+  "order": 6,
+  "hidden": false
+}

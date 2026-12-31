@@ -1,0 +1,18 @@
+{
+  "title": "Which languages does Nazim speak?",
+  "answer": "Bangla (native), English (fluent) and Hindi (conversational).",
+  "words": [
+    "bangla",
+    "bengali",
+    "english",
+    "hindi",
+    "speak",
+    "spoken"
+  ],
+  "buttons": [
+    "About page"
+  ],
+  "suggested": false,
+  "order": 17,
+  "hidden": false
+}

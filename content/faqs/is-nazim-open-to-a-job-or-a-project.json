@@ -1,0 +1,28 @@
+{
+  "title": "Is Nazim open to a job or a project?",
+  "answer": "You can write to Nazim about a role, or about finance work you want to automate. Please say what you need and how to reach you.",
+  "words": [
+    "hire",
+    "hiring",
+    "recruit",
+    "recruiter",
+    "vacancy",
+    "job offer",
+    "role",
+    "position",
+    "available",
+    "availability",
+    "freelance",
+    "work with you",
+    "work together",
+    "collaborate"
+  ],
+  "buttons": [
+    "WhatsApp",
+    "Email",
+    "Download CV"
+  ],
+  "suggested": false,
+  "order": 12,
+  "hidden": false
+}

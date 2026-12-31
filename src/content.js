@@ -48,6 +48,12 @@ export const projects = entries(import.meta.glob('../content/projects/*.json', {
   }))
   .sort((a, b) => (a.order === b.order ? a.title.localeCompare(b.title) : a.order - b.order));
 
+const fill = (s) => s.replaceAll('{years}', `${site.yearsOfExperience}+`).replaceAll('{areas}', site.experienceAreas);
+export const faqs = entries(import.meta.glob('../content/faqs/*.json', { eager: true, import: 'default' }))
+  .map((f) => ({ title: text(f.title), answer: fill(text(f.answer)), words: list(f.words), buttons: list(f.buttons), suggested: Boolean(f.suggested), order: position(f) }))
+  .filter((f) => f.answer)
+  .sort((a, b) => (a.order === b.order ? a.title.localeCompare(b.title) : a.order - b.order));
+
 export const articles = entries(import.meta.glob('../content/articles/*.json', { eager: true, import: 'default' }))
   .map((a) => ({ slug: a.slug, title: text(a.title), date: text(a.date), summary: text(a.summary), image: text(a.image), body: text(a.body) }))
   .sort((a, b) => b.date.localeCompare(a.date));

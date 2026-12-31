@@ -1,0 +1,24 @@
+{
+  "title": "Is my chat private?",
+  "answer": "Yes. This assistant runs in your browser, and your questions are not saved or sent. A message goes to Nazim only if you send it yourself, for example by WhatsApp or email.",
+  "words": [
+    "privacy",
+    "private",
+    "safe",
+    "secure",
+    "security",
+    "data safe",
+    "save my data",
+    "is this a bot",
+    "robot",
+    "chatbot",
+    "real person",
+    "human",
+    "saved",
+    "stored"
+  ],
+  "buttons": [],
+  "suggested": false,
+  "order": 18,
+  "hidden": false
+}

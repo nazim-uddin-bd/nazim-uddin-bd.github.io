@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import Logo from './Logo.jsx';
 import Missing from './Missing.jsx';
+import ChatButton from './ChatButton.jsx';
 import { site } from '../content.js';
 import { headFor } from '../head.js';
 
@@ -82,6 +83,7 @@ export default function Layout() {
           </p>
         </div>
       </footer>
+      <ChatButton />
       <ScrollRestoration />
     </>
   );

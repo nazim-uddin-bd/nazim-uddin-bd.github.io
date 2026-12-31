@@ -1,0 +1,19 @@
+{
+  "title": "How much experience does Nazim have?",
+  "answer": "{years} years, in {areas}. The About page lists the jobs and the main duties.",
+  "words": [
+    "years",
+    "career",
+    "background",
+    "work history",
+    "professional",
+    "senior"
+  ],
+  "buttons": [
+    "About page",
+    "Download CV"
+  ],
+  "suggested": false,
+  "order": 2,
+  "hidden": false
+}

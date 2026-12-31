@@ -1,0 +1,29 @@
+{
+  "title": "Which tools and technologies does Nazim use?",
+  "answer": "For building: Python, Django, FastAPI, React, PostgreSQL and Playwright, with AI-assisted development. For finance work: Excel, Power BI, Microsoft Dynamics NAV, Tally ERP 9 and basic SAP FICO.",
+  "words": [
+    "skills",
+    "tools",
+    "technology",
+    "programming",
+    "coding",
+    "languages used",
+    "python",
+    "django",
+    "react",
+    "excel",
+    "power bi",
+    "tally",
+    "sap",
+    "erp",
+    "navision",
+    "stack",
+    "database"
+  ],
+  "buttons": [
+    "About page"
+  ],
+  "suggested": false,
+  "order": 9,
+  "hidden": false
+}
