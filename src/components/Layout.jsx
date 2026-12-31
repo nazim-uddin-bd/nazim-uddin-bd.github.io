@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import Logo from './Logo.jsx';
-import Missing from './Missing.jsx';
 import ChatButton from './ChatButton.jsx';
 import { site } from '../content.js';
 import { headFor } from '../head.js';
@@ -78,8 +77,8 @@ export default function Layout() {
         <div className="wrap footer-row">
           <p>{site.name}, Bangladesh</p>
           <p className="footer-links">
-            {site.linkedin ? <a href={site.linkedin}>LinkedIn</a> : <Missing>LinkedIn link</Missing>}
-            {site.github ? <a href={site.github}>GitHub</a> : <Missing>GitHub link</Missing>}
+            {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+            {site.github && <a href={site.github}>GitHub</a>}
           </p>
         </div>
       </footer>

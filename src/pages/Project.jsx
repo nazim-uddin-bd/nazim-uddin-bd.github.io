@@ -54,11 +54,11 @@ export default function Project() {
           <div><dt>Status</dt><dd><Status value={p.status} /></dd></div>
           <div><dt>Category</dt><dd>{p.categories.join(', ')}</dd></div>
           {!planned && <div><dt>Tools used</dt><dd>{p.tools.length ? p.tools.join(', ') : <Missing>tools used</Missing>}</dd></div>}
-          {!planned && <div><dt>My role</dt><dd>{p.role || <Missing>your role</Missing>}</dd></div>}
+          {!planned && p.role && <div><dt>My role</dt><dd>{p.role}</dd></div>}
         </dl>
       </div>
 
-      {!planned && (
+      {!planned && (hasDemo || p.demo || p.screenshots.length > 0 || p.video) && (
         <div className="wrap media">
           {(hasDemo || p.demo) && (
             <section id="demo" data-reveal>
@@ -66,20 +66,17 @@ export default function Project() {
               {hasDemo ? <Demo slug={slug} /> : <a className="button" href={p.demo}>Open the demo</a>}
             </section>
           )}
-          <section data-reveal>
-            <h2>Screenshots</h2>
-            {p.screenshots.length ? (
+          {p.screenshots.length > 0 && (
+            <section data-reveal>
+              <h2>Screenshots</h2>
               <div className="shots">
                 {p.screenshots.map((s) => (
                   <figure key={s.image}><img src={s.image} alt={s.caption} loading="lazy" /><figcaption>{s.caption}</figcaption></figure>
                 ))}
               </div>
-            ) : <p><Missing>screenshots with sample data</Missing></p>}
-          </section>
-          <section data-reveal>
-            <h2>Video</h2>
-            {p.video ? <Video url={p.video} title={p.title} /> : <p><Missing>video with sample data</Missing></p>}
-          </section>
+            </section>
+          )}
+          {p.video && <section data-reveal><h2>Video</h2><Video url={p.video} title={p.title} /></section>}
         </div>
       )}
 

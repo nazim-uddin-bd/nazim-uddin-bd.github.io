@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import Field from '../demos/Field.jsx';
-import Missing from '../components/Missing.jsx';
 import { site } from '../content.js';
 
 const empty = { name: '', email: '', message: '' };
@@ -73,9 +72,7 @@ function MessageForm() {
           The message was not sent, and your text is still here. Try again{whatsapp && <>, or <a href={whatsapp}>use WhatsApp</a></>}.
         </p>
       )}
-      {site.formUrl
-        ? <button className="button" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button>
-        : <p><Missing>Formspree form link</Missing></p>}
+      <button className="button" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button>
       <p className="hint">Formspree, a form service, delivers your message to my email. Please do not send passwords or bank details.</p>
     </form>
   );
@@ -83,27 +80,27 @@ function MessageForm() {
 
 export default function Contact() {
   const ways = [
-    ['WhatsApp', whatsapp, site.whatsapp, 'WhatsApp number'],
-    ['Email', site.email && `mailto:${site.email}`, site.email, 'email address'],
-    ['Call', site.phone && `tel:${site.phone.replace(/[^\d+]/g, '')}`, site.phone, 'phone number'],
-    ['Book a meeting', site.bookingUrl, 'Choose a time', 'booking link'],
-    ['Download my CV', site.cvFile, 'PDF', 'CV file'],
-  ];
+    ['WhatsApp', whatsapp, site.whatsapp],
+    ['Email', site.email && `mailto:${site.email}`, site.email],
+    ['Call', site.phone && `tel:${site.phone.replace(/[^\d+]/g, '')}`, site.phone],
+    ['Book a meeting', site.bookingUrl, 'Choose a time'],
+    ['Download my CV', site.cvFile, 'PDF'],
+  ].filter(([, href]) => href);
   return (
-    <div className="contact-page">
+    <div className={`contact-page${site.formUrl ? '' : ' no-form'}`}>
       <div className="wrap">
         <div className="hero-text">
           <h1>Contact me</h1>
           <p>Write to me about a role, or about finance work you want to automate.</p>
         </div>
         <ul className="ways">
-          {ways.map(([label, href, shown, need]) => (
+          {ways.map(([label, href, shown]) => (
             <li key={label}>
-              {href ? <a href={href}><strong>{label}</strong><span>{shown}</span></a> : <div><strong>{label}</strong><Missing>{need}</Missing></div>}
+              <a href={href}><strong>{label}</strong><span>{shown}</span></a>
             </li>
           ))}
         </ul>
-        <MessageForm />
+        {site.formUrl && <MessageForm />}
       </div>
     </div>
   );

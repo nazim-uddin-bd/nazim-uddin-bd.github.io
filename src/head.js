@@ -8,7 +8,7 @@ const pages = {
   '/projects/': { title: `Finance Automation Projects | ${site.name}`, description: `Finance automation software, dashboards and AI agents by ${site.name}. Search by name or filter by category and status.` },
   '/about/': { title: `About and CV | ${site.name}`, description: `Experience, skills and qualifications of ${site.name}, a finance and tax professional in Bangladesh who builds finance systems and AI agents. Download the CV.` },
   '/blog/': { title: `Finance Automation Blog | ${site.name}`, description: `Articles by ${site.name} on finance automation, accounting and AI agents, written for finance teams in Bangladesh.` },
-  '/contact/': { title: `Contact | ${site.name}`, description: `Contact ${site.name} in Bangladesh about a finance role, finance automation or AI agents. Use WhatsApp, email, phone or the message form.` },
+  '/contact/': { title: `Contact | ${site.name}`, description: `Contact ${site.name} in Bangladesh about a finance role, finance automation or AI agents. Use WhatsApp, email or phone.` },
 };
 for (const p of projects) {
   pages[`/projects/${p.slug}/`] = { title: `${p.title} | ${site.name}`, description: p.summary };

@@ -12,6 +12,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adju
 body, h1, h2, h3, p, ul, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 body { overflow-x: clip; }
+#root { display: flex; flex-direction: column; min-height: 100svh; }
+main { flex: 1 0 auto; width: 100%; }
 main:focus { outline: none; }
 h1, h2, h3 { color: var(--strong); text-wrap: balance; }
 h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.08; font-weight: 350; letter-spacing: -.025em; }
@@ -155,7 +157,7 @@ img.project-art { object-fit: cover; }
 .contact :focus-visible, .site-footer :focus-visible { outline-color: var(--soft); }
 .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem 4rem; }
 .contact li { border-bottom: 1px solid rgb(175 221 229 / .3); }
-.contact li a, .way { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; min-height: 58px; font-size: 1.2rem; font-weight: 600; text-decoration: none; transition: padding .3s var(--ease), color .2s; }
+.contact li a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; min-height: 58px; font-size: 1.2rem; font-weight: 600; text-decoration: none; transition: padding .3s var(--ease), color .2s; }
 .contact li a:hover { padding-left: .8rem; color: var(--soft); }
 .site-footer { background: var(--panel); color: var(--soft); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.6rem; }
@@ -194,6 +196,7 @@ img.project-art { object-fit: cover; }
 .contact-page h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
 .contact-page .hero-text p { max-width: 26rem; margin-top: 1.2rem; font-size: 1.2rem; color: var(--strong); }
 .contact-page .demo-form { grid-column: 2; grid-row: 1 / span 2; padding: 2rem; background: var(--raised); }
+.contact-page.no-form .ways { grid-column: 2; grid-row: 1 / span 2; }
 .contact-page h2 { font-size: 1.8rem; }
 .contact-page h2:focus, .contact-page .error:focus { outline: none; }
 .contact-page .demo-form .button { justify-self: start; }
@@ -580,6 +583,7 @@ img.project-art { object-fit: cover; }
   .filters { grid-template-columns: minmax(0, 1fr); }
   .contact-page .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .contact-page .demo-form { grid-column: auto; grid-row: auto; padding: 1.4rem; }
+  .contact-page.no-form .ways { grid-column: auto; grid-row: auto; }
   .about-hero .portrait { width: 220px; }
   .about-hero .wrap, .job, .skill-groups > div, .records { grid-template-columns: minmax(0, 1fr); }
   .project-hero .wrap, .project-body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
