@@ -25,10 +25,27 @@
     "FastAPI",
     "SQLite",
     "PostgreSQL",
-    "Claude API"
+    "Claude API",
+    "Local AI model (Gemma)"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
   "screenshots": [
+    {
+      "image": "/images/tax-agent-real-answer.webp",
+      "caption": "The real system with invented rules and data: a question answered by the local AI model, with the amount and the source. The system itself asks the reader to confirm it. Demo only, not tax advice"
+    },
+    {
+      "image": "/images/tax-agent-real-invoice.webp",
+      "caption": "The real system with invented rules and data: an invoice photo read by the system. A person checks the details before calculating. Demo only, not tax advice"
+    },
+    {
+      "image": "/images/tax-agent-real-calculator.webp",
+      "caption": "The real system with invented rules and data: the tax and VAT to deduct from the bill, the amount to pay and the journal entry. Demo only, not tax advice"
+    },
+    {
+      "image": "/images/tax-agent-real-duty.webp",
+      "caption": "The real system with invented rules and data: import duty, taxes and the landed cost per unit. Demo only, not tax advice"
+    },
     {
       "image": "/images/tax-agent-answer.webp",
       "caption": "The demo agent answers from sample documents and names its source. Demo only, not tax advice"
@@ -38,6 +55,6 @@
       "caption": "The landed cost of an invented import. Demo only, not tax advice"
     }
   ],
-  "video": "",
+  "video": "/videos/tax-agent-tour.mp4",
   "demo": ""
 }
