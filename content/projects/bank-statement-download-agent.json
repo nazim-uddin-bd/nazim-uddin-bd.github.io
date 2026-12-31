@@ -25,6 +25,22 @@
   "role": "Designed and built it alone, using AI-assisted development",
   "screenshots": [
     {
+      "image": "/images/bank-agent-real-progress.webp",
+      "caption": "The real system with imitation banks and invented accounts: three accounts saved as PDF and Excel in one sign-in"
+    },
+    {
+      "image": "/images/bank-agent-real-statement.webp",
+      "caption": "The real system with imitation banks and invented accounts: one saved Excel statement, shown as a table"
+    },
+    {
+      "image": "/images/bank-agent-real-logins.webp",
+      "caption": "The real system with imitation banks and invented accounts: a saved bank login. It is stored encrypted and the password stays hidden"
+    },
+    {
+      "image": "/images/bank-agent-real-schedule.webp",
+      "caption": "The real system with imitation banks and invented accounts: downloads can run on a schedule"
+    },
+    {
       "image": "/images/bank-agent-status.webp",
       "caption": "When a bank website does not answer, the simulated agent says which statement is missing"
     },
@@ -33,6 +49,6 @@
       "caption": "A saved sample statement, with the opening and closing balance"
     }
   ],
-  "video": "",
+  "video": "/videos/bank-statement-tour.mp4",
   "demo": ""
 }
