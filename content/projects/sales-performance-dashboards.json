@@ -22,7 +22,12 @@
     "Excel"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "/images/sales-dashboard.webp",
+      "caption": "The demo dashboard compares sales with the budget by month and by region"
+    }
+  ],
   "video": "",
   "demo": ""
 }

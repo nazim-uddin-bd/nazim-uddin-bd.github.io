@@ -23,7 +23,16 @@
     "Playwright"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "/images/bank-agent-status.webp",
+      "caption": "When a bank website does not answer, the simulated agent says which statement is missing"
+    },
+    {
+      "image": "/images/bank-saved-statement.webp",
+      "caption": "A saved sample statement, with the opening and closing balance"
+    }
+  ],
   "video": "",
   "demo": ""
 }

@@ -51,7 +51,7 @@ function Ask() {
         </ul>
       </div>
       <div className="demo-result">
-        <div className="agent chat">
+        <div className="agent tax-agent">
           <h3>The agent</h3>
           <div role="status">
             {!question && <p>Choose a question. I answer only from the sample documents below.</p>}

@@ -26,7 +26,16 @@
     "React"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "/images/sku-cost-of-one.webp",
+      "caption": "The demo shows the material, packing and overhead cost of one notebook"
+    },
+    {
+      "image": "/images/sku-average-price.webp",
+      "caption": "Two paper purchases at different prices, with the weighted average"
+    }
+  ],
   "video": "",
   "demo": ""
 }

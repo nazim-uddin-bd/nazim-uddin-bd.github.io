@@ -27,7 +27,12 @@
     "React"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "/images/fixed-asset-depreciation.webp",
+      "caption": "The demo works out depreciation for each year and shows the value that is left"
+    }
+  ],
   "video": "",
   "demo": ""
 }

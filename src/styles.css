@@ -258,8 +258,9 @@ img.project-art { object-fit: cover; }
 .media { display: grid; gap: 2.5rem; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
 .media section { padding-top: 1.8rem; border-top: 1px solid var(--line); }
 .media h2 { margin-bottom: 1rem; }
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.8rem; }
-.shots img { display: block; width: 100%; border-radius: 10px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.8rem; align-items: start; }
+.shots figure { max-width: 46rem; }
+.shots img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; }
 .shots figcaption { margin-top: .5rem; }
 .media iframe, .media video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: var(--panel); }
 .next-project { background: var(--ground); }
@@ -443,12 +444,12 @@ img.project-art { object-fit: cover; }
 .split { grid-template-columns: repeat(3, auto); justify-content: space-between; }
 .demo-result .sum { font-weight: 700; color: var(--strong); }
 .demo-result .sum th { font-weight: 700; }
-.chat { min-height: 15rem; }
-.chat p { max-width: 34rem; margin-top: .9rem; }
-.chat .asked { width: fit-content; margin-left: auto; padding: .6rem 1rem; border-radius: 12px 12px 2px 12px; background: var(--raised); }
-.chat .reply { padding: .9rem 1.1rem; border-radius: 12px 12px 12px 2px; background: var(--raised); color: var(--strong); font-weight: 550; }
-.js .chat .reply { animation: rise .45s var(--ease); }
-.chat small { display: block; margin-top: .4rem; font-size: .92rem; font-weight: 450; color: var(--body); }
+.tax-agent { min-height: 15rem; }
+.tax-agent p { max-width: 34rem; margin-top: .9rem; }
+.tax-agent .asked { width: fit-content; margin-left: auto; padding: .6rem 1rem; border-radius: 12px 12px 2px 12px; background: var(--raised); }
+.tax-agent .reply { padding: .9rem 1.1rem; border-radius: 12px 12px 12px 2px; background: var(--raised); color: var(--strong); font-weight: 550; }
+.js .tax-agent .reply { animation: rise .45s var(--ease); }
+.tax-agent small { display: block; margin-top: .4rem; font-size: .92rem; font-weight: 450; color: var(--body); }
 .docs-title { margin-top: 2rem; }
 .docs li { margin-top: .8rem; padding: .9rem 1.1rem; border: 2px solid var(--line); border-radius: 9px; transition: background .3s, border-color .3s; }
 .docs strong { color: var(--strong); }

@@ -28,7 +28,16 @@
     "Claude API"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "image": "/images/tax-agent-answer.webp",
+      "caption": "The demo agent answers from sample documents and names its source. Demo only, not tax advice"
+    },
+    {
+      "image": "/images/tax-landed-cost.webp",
+      "caption": "The landed cost of an invented import. Demo only, not tax advice"
+    }
+  ],
   "video": "",
   "demo": ""
 }
