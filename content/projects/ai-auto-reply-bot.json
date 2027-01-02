@@ -1,20 +1,45 @@
 {
   "title": "AI Auto-Reply Bot",
-  "summary": "Will reply to business messages automatically.",
-  "points": [],
+  "summary": "Replies to chat messages automatically. The first version answers tax questions.",
+  "points": [
+    "Replies to typed questions",
+    "Reads a photo or PDF of an invoice",
+    "Answers from uploaded documents and names the source",
+    "Can be limited to approved phone numbers",
+    "Messages listed for the administrator"
+  ],
   "categories": [
     "AI Agents"
   ],
-  "status": "Coming soon",
+  "status": "In progress",
   "featured": false,
   "order": 9,
   "art": "reply",
   "problem": "Businesses receive the same questions again and again, often outside working hours.",
-  "solution": "The planned bot will reply to business messages automatically.",
-  "result": "This project is planned and has no result yet.",
-  "tools": [],
-  "role": "",
-  "screenshots": [],
-  "video": "",
+  "solution": "The first version is part of my Tax, VAT and Customs Advisory Agent. It is made for the official WhatsApp Business Platform. A person sends a question or a photo of an invoice, and the software replies in the same chat.",
+  "result": "The first version works in tests with an imitation WhatsApp service. It is not yet connected to a real WhatsApp number. Replies for other kinds of business messages are planned.",
+  "tools": [
+    "Python",
+    "FastAPI",
+    "WhatsApp Business Platform",
+    "Claude API",
+    "Local AI model (Gemma)"
+  ],
+  "role": "Designed and built it alone, using AI-assisted development",
+  "screenshots": [
+    {
+      "image": "/images/auto-reply-real-answer.webp",
+      "caption": "The real reply software in an imitation chat, with invented rules: a question answered with the amount and the source. Demo only, not tax advice"
+    },
+    {
+      "image": "/images/auto-reply-real-invoice.webp",
+      "caption": "The real reply software in an imitation chat, with invented rules: a question about an invoice photo. The reply asks the reader to confirm it. Demo only, not tax advice"
+    },
+    {
+      "image": "/images/auto-reply-real-log.webp",
+      "caption": "The real reply software in an imitation chat, with invented rules: the admin page lists each message with the phone number shortened"
+    }
+  ],
+  "video": "/videos/auto-reply-tour.mp4",
   "demo": ""
 }
