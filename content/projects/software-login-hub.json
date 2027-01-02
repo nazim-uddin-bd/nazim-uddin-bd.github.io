@@ -18,12 +18,28 @@
   "result": "Work applications can be opened from one place, without typing each password.",
   "tools": [
     "Python",
-    "pywebview",
     "pywinauto",
     "Playwright"
   ],
   "role": "Designed and built it alone, using AI-assisted development",
-  "screenshots": [],
-  "video": "",
+  "screenshots": [
+    {
+      "image": "/images/login-hub-real-home.webp",
+      "caption": "The real hub screen with imitation applications and invented logins: every application has its own card"
+    },
+    {
+      "image": "/images/login-hub-real-first.webp",
+      "caption": "The real hub screen with imitation applications and invented logins: the first time, enter the login once"
+    },
+    {
+      "image": "/images/login-hub-real-signed.webp",
+      "caption": "An imitation website made for this demo, opened and signed in by the hub"
+    },
+    {
+      "image": "/images/login-hub-real-manage.webp",
+      "caption": "The real hub screen with imitation applications and invented logins: all logins in one place, with passwords hidden"
+    }
+  ],
+  "video": "/videos/login-hub-tour.mp4",
   "demo": ""
 }
