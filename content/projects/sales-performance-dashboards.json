@@ -24,10 +24,18 @@
   "role": "Designed and built it alone, using AI-assisted development",
   "screenshots": [
     {
+      "image": "/images/sales-demo-region.webp",
+      "caption": "The online demo with invented figures: one region compared with its budget, month by month"
+    },
+    {
+      "image": "/images/sales-demo-profit.webp",
+      "caption": "The online demo with invented figures: gross profit compared with last year"
+    },
+    {
       "image": "/images/sales-dashboard.webp",
       "caption": "The demo dashboard compares sales with the budget by month and by region"
     }
   ],
-  "video": "",
+  "video": "/videos/sales-demo-tour.mp4",
   "demo": ""
 }
